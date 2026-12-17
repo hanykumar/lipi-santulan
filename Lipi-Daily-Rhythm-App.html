@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#2FA39A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rhythm"><title>Lipi Daily Rhythm</title><style>
+:root{--bg:#F7F5F1;--card:#FFFFFF;--fg:#1F2430;--mut:#667085;--line:#E7E3DB;--accent:#1F8F86;--accent-ink:#FFFFFF;--soft:#E8F4F2;--soft2:#F1EEF8;--warn:#B45309;--warnbg:#FFF3E3;--danger:#C0392B;--ok:#1B7F5A;--shadow:0 1px 2px rgba(31,36,48,.05),0 6px 20px rgba(31,36,48,.06);
+--c-move:#E2674D;--c-mind:#5B6BD6;--c-nourish:#E0A02F;--c-rest:#2FA39A;--c-grow:#8E5BC7;--c-work:#B3B0BD;--c-travel:#CFCDD8;--track:rgba(102,112,133,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13161C;--card:#1B1F28;--fg:#ECEDF2;--mut:#9BA1B3;--line:#2A2F3B;--accent:#4FC3B8;--accent-ink:#0B1F1D;--soft:#1B2C2B;--soft2:#241F33;--warn:#F0B35E;--warnbg:#33281A;--danger:#F08A7E;--ok:#6FD3A6;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);--c-move:#F0846C;--c-mind:#8F9CF2;--c-nourish:#EDB95A;--c-rest:#52C4B9;--c-grow:#B58AE6;--c-work:#5C6070;--c-travel:#474B59;--track:rgba(155,161,179,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13161C;--card:#1B1F28;--fg:#ECEDF2;--mut:#9BA1B3;--line:#2A2F3B;--accent:#4FC3B8;--accent-ink:#0B1F1D;--soft:#1B2C2B;--soft2:#241F33;--warn:#F0B35E;--warnbg:#33281A;--danger:#F08A7E;--ok:#6FD3A6;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);--c-move:#F0846C;--c-mind:#8F9CF2;--c-nourish:#EDB95A;--c-rest:#52C4B9;--c-grow:#B58AE6;--c-work:#5C6070;--c-travel:#474B59;--track:rgba(155,161,179,.18);color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.lock{overflow:hidden}
+h1,h2,h3{margin:0 0 .4em;line-height:1.2;text-wrap:balance}h1{font:600 1.7rem/1.15 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:.2em 0 .5em}h2{font-size:1.2rem}h3{font-size:1.02rem}h3.sec{margin:1.2em 0 .5em}
+p{margin:.3em 0 .7em}ul,ol{margin:.3em 0 .8em;padding-left:1.2em}li{margin:.25em 0}a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{display:block;font-size:1rem;line-height:1.1}.brand span{display:block;font-size:.76rem;color:var(--mut)}
+.mast-right{display:flex;align-items:center;gap:8px}.save{font-size:.72rem;color:var(--mut);display:flex;align-items:center;gap:5px}.save i{width:7px;height:7px;border-radius:50%;background:var(--ok)}.save.warn i{background:var(--danger)}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--fg);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+main{padding-block:14px 24px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);max-width:760px;margin:0 auto;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+.tab{background:none;border:0;color:var(--mut);padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:.68rem;cursor:pointer;border-radius:10px;min-width:0}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tab.on{color:var(--accent);font-weight:600}.tab:focus-visible,.btn:focus-visible,.chip:focus-visible,.bmain:focus-visible,.scard:focus-visible,.wd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.note{background:var(--warnbg);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.92rem}.note.period{background:color-mix(in srgb,#C8506B 14%,var(--card))}.note.soft{background:var(--soft);margin:10px 0 0}
+.mut{color:var(--mut)}.sm{font-size:.86rem}.center,.ctr{text-align:center;justify-content:center}.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:0 0 4px;font-weight:600}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}.pill.okp{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}.pill.badp{background:var(--warnbg);color:var(--warn)}
+.phase{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--pc) 16%,var(--card));color:var(--fg);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600}.phase i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.row{display:flex;align-items:center}.gap{gap:10px}.wr{flex-wrap:wrap}.rowx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.rowx:last-child{border-bottom:0}.rowx>span{min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.grid3{grid-template-columns:1fr 1fr}}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.btn{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 15px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;white-space:nowrap}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.ghost{background:transparent}.btn.sm{padding:6px 12px;min-height:34px;font-size:.84rem}.btn.xs{padding:3px 9px;min-height:28px;font-size:.76rem}.btn.big{padding:14px 34px;font-size:1.05rem;border-radius:16px}.btn.round{width:46px;height:46px;padding:0;border-radius:50%;font-size:.8rem}.btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}.btn[disabled]{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll .chip{flex:0 0 auto}.chips.ctr{justify-content:center}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:34px}.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.lbl{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number],input[type=time],input[type=date],input[type=url],select,textarea{width:100%;font:inherit;font-size:1rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:0}
+textarea{resize:vertical}input[type=range]{width:100%;accent-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}.chk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.hero h1{margin-bottom:.15em}
+.dialcard{padding:12px 12px 16px}.dial{display:block;width:100%;max-width:340px;margin:0 auto;overflow:visible}
+.rtrack{stroke:var(--track)}.arc{stroke-linecap:butt;cursor:pointer;transition:opacity .2s}
+.arc.todo{opacity:.42}.arc.done{opacity:1}.arc.part{opacity:.72}.arc.skip{opacity:.18;stroke-dasharray:2 4}.arc.late{opacity:.5;stroke-dasharray:5 3}.arc.now{opacity:1;stroke-width:21px;filter:drop-shadow(0 0 4px currentColor)}.arc.band,.arc.work{opacity:.55;cursor:pointer}.arc.excused{opacity:.3;stroke-dasharray:2 3}
+.tick{font-size:9px;fill:var(--mut);font-weight:600}.dpct{font:600 40px "Iowan Old Style",Georgia,serif;fill:var(--fg)}.dsm{font-size:18px}.dlbl{font-size:12px;fill:var(--mut)}
+.nowline{stroke:var(--fg);stroke-width:2}.nowdot{fill:var(--card);stroke:var(--fg);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0 4px;font-size:.8rem}.lg{display:inline-flex;align-items:center;gap:6px;color:var(--mut)}.lg i{width:10px;height:10px;border-radius:50%}.lg b{color:var(--fg)}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.part{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:6px 8px;min-width:0}.part svg{width:34px;height:34px;flex:none}.part span{display:flex;flex-direction:column;font-size:.74rem;line-height:1.2;min-width:0}.part em{font-style:normal;color:var(--mut)}
+@media(max-width:420px){.parts{grid-template-columns:1fr 1fr}}
+.nextcard{border-left:6px solid var(--cc,var(--accent))}.nextcard h2{font-size:1.3rem}
+.stepper{display:flex;align-items:center;gap:12px}.stepper b{font-size:1.1rem;min-width:70px;text-align:center}.big2{font:600 1.5rem Georgia,serif;margin:4px 0}
+.tl{display:flex;flex-direction:column;gap:8px}
+.blk{display:flex;align-items:stretch;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px 9px 0;overflow:hidden;flex-wrap:wrap}
+.blk .bar{width:6px;flex:none;border-radius:0 6px 6px 0}.bmain{flex:1 1 180px;min-width:0;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 0;display:flex;flex-direction:column;gap:2px}
+.bt{font-weight:600;font-size:.95rem}.bs{font-size:.78rem;color:var(--mut)}.ba{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-left:10px}
+.blk.st-done{opacity:.72}.blk.st-done .bt{text-decoration:line-through;text-decoration-color:var(--mut)}.blk.st-skip{opacity:.5}.blk.st-band{background:transparent;border-style:dashed;opacity:.8}.blk.st-excused{background:color-mix(in srgb,#C8506B 10%,var(--card));border-style:dashed}
+.blk.st-now{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}.blk.st-late .bs b{color:var(--warn)}
+em.opt{font-style:normal;font-size:.68rem;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px}
+.tag{font-weight:600}.tag.t-done,.tag.t-part{color:var(--ok)}.tag.t-now{color:var(--accent)}.tag.t-skip,.tag.t-excused{color:var(--mut)}.tag.t-late{color:var(--warn)}
+.datenav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.datenav b{font-size:.95rem}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}.wd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;color:var(--fg);cursor:pointer;min-width:0}.wd span{font-size:.7rem;color:var(--mut)}.wd b{font-size:.95rem}.wd svg{width:26px;height:26px}.wd em{font-style:normal;font-size:.55rem;color:var(--mut);text-align:center;line-height:1.1;min-height:1.3em}.wd.sel{border-color:var(--accent);background:var(--soft)}.wd.tod b{color:var(--accent)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:12px}.sgrid .scard{margin:0}
+.scard{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;font:inherit;color:inherit;cursor:pointer;min-width:0}.sc-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.sc-d{font-size:.84rem;color:var(--mut)}.sc-tags{display:flex;flex-wrap:wrap;gap:5px}.sc-tags em{font-style:normal;font-size:.7rem;background:var(--soft2);border-radius:6px;padding:1px 7px;color:var(--mut);font-weight:600}.sc-tags em.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}.sc-tags em.warn{background:var(--warnbg);color:var(--warn)}
+.steps{padding-left:1.3em}.steps li{margin:.5em 0}
+.det{border-top:1px solid var(--line);padding:8px 0}.det summary{cursor:pointer;font-weight:600;font-size:.95rem}.det ul{margin-top:8px}
+.cue{border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;display:flex;flex-direction:column;gap:8px}.cue-h{display:flex;justify-content:space-between;align-items:center}.cue-h span{display:flex;gap:4px}
+#sheet{display:none}#sheet.on{display:block;position:fixed;inset:0;z-index:60}.sh-bg{position:absolute;inset:0;background:rgba(10,12,18,.5)}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));max-width:680px;margin:0 auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)}
+.sh-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg);color:var(--fg);font-size:1.4rem;cursor:pointer}
+@media(min-width:760px){.sh{bottom:auto;top:6vh;border-radius:22px;max-height:88vh}}
+#player{display:none}#player.on{display:block;position:fixed;inset:0;z-index:80;background:var(--bg)}
+.pl{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.pl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.pl-title{text-align:center;min-width:0}.pl-title b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl-title span{font-size:.75rem;color:var(--mut)}
+.pl-bar{height:5px;background:var(--track);border-radius:3px;margin:10px 0 4px;overflow:hidden}.pl-bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s linear}
+.pl-main{position:relative;display:flex;justify-content:center;align-items:center;margin:8px auto 0;width:min(70vw,260px);aspect-ratio:1}.pl-main.center{width:auto;flex-direction:column;flex:1;aspect-ratio:auto;text-align:center}
+.orb{width:100%;height:100%}.orb-track{fill:none;stroke:var(--track);stroke-width:6}.orb-ring{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round}.orb-in{fill:color-mix(in srgb,var(--accent) 28%,var(--card));stroke:var(--accent);stroke-width:2}
+.orb-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.orb-lbl{font-size:.95rem;font-weight:600;color:var(--fg)}.orb-num{font:600 2.2rem Georgia,serif;color:var(--fg)}
+.pl-info{text-align:center;margin-top:10px;flex:1}.pl-info h2{font:600 1.4rem Georgia,serif}.pl-info p{font-size:1.02rem;max-width:44ch;margin:.3em auto}
+.pl-next{text-align:center;color:var(--mut);font-size:.84rem;margin:6px 0}.pl-msg,.pl-conf{background:var(--warnbg);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:.88rem;text-align:center}
+.pl-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0}.pl-tog{display:flex;justify-content:center;gap:8px}
+.pl-ok{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-bottom:12px}.pl-ok svg{width:46px;height:46px;fill:none;stroke:var(--accent-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 12px}.stats div{background:var(--bg);border-radius:14px;padding:10px 12px}.stats b{display:block;font:600 1.25rem Georgia,serif}.stats span{font-size:.76rem;color:var(--mut)}
+.bars{display:flex;flex-direction:column;gap:7px}.brow{display:grid;grid-template-columns:92px 1fr 60px;gap:8px;align-items:center;font-size:.82rem}.brow em{font-style:normal;color:var(--mut);text-align:right}
+.pbar{height:9px;background:var(--track);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:250px}.heat i{aspect-ratio:1;border-radius:5px;background:var(--track)}.heat .hlf{opacity:.25}.heat .hl1{background:color-mix(in srgb,var(--accent) 30%,var(--track))}.heat .hl2{background:color-mix(in srgb,var(--accent) 55%,var(--track))}.heat .hl3{background:color-mix(in srgb,var(--accent) 80%,var(--track))}.heat .hl4{background:var(--accent)}
+.spark{width:100%;height:auto;max-height:120px;display:block}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal-g i.dw{font-style:normal;font-size:.72rem;color:var(--mut)}.cd{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:.82rem}.cd.ph-menstrual{background:#C8506B;color:#fff}.cd.ph-follicular{background:color-mix(in srgb,#2FA39A 22%,transparent)}.cd.ph-ovulatory{background:color-mix(in srgb,#E3A33B 45%,transparent)}.cd.ph-luteal{background:color-mix(in srgb,#7C6BC4 22%,transparent)}.cd.fc{opacity:.55}.cd.td{outline:2px solid var(--fg);outline-offset:-2px;font-weight:700}
+.phasecard{border-left:6px solid var(--pc)}
+.aw{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0}.aw.on{background:var(--soft);border-color:var(--accent)}.aw p{margin:.2em 0}.aw>div{min-width:0}
+.mgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.mgc{border:1px solid var(--line);border-radius:14px;padding:12px}.mg{text-align:center}.mg textarea,.mg input{text-align:left;margin:8px 0}
+.bigdig{font:700 5rem/1.2 Georgia,serif;color:var(--accent);min-height:1.3em}.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:260px;margin:14px auto}.pad{aspect-ratio:1;border-radius:20px;border:0;background:color-mix(in srgb,var(--pc) 35%,var(--card));cursor:pointer}.pad.lit{background:var(--pc);transform:scale(1.05)}
+.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wordgrid span{background:var(--soft);border-radius:12px;padding:10px;font-weight:600}
+.book{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}.book.fin{background:var(--soft)}
+.cookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;font-size:.8rem;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:min(92vw,420px);text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:380px){.brow{grid-template-columns:72px 1fr 52px}.tab span{font-size:.62rem}.bmain{flex-basis:100%}.ba{padding-left:16px}}
+
+</style></head><body><header class="mast"><div class="wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA39A"/><stop offset="1" stop-color="#5B6BD6"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><circle cx="17" cy="17" r="8.500" fill="none" stroke="#fff" stroke-width="2.400"/><path d="M17 11.500a5.500 5.500 0 0 1 5.500 5.500" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.400" stroke-linecap="round"/><circle cx="17" cy="17" r="1.800" fill="#fff"/></svg><div><b>Lipi Daily Rhythm</b><span>Work, yoga, rest and awareness</span></div></div><div class="mast-right"><span id="save-ind" class="save"><i></i>Starting</span><button type="button" class="icon-btn" data-act="theme" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c-5 1-10-4-9-9z"/></svg></button></div></div></header><main class="wrap" id="view"></main><nav class="tabbar" aria-label="Sections"><div class="tabs" id="tabs"></div></nav><div id="sheet"></div><div id="player"></div><div id="toast" role="status" aria-live="polite"></div><noscript><p style="padding:24px">This app needs JavaScript switched on.</p></noscript>
+<script>
+(function(){
+'use strict';
+/* --- 00_util --- */
+/* ===== Utilities ===== */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function uid() { return 'x' + Math.random().toString(36).slice(2, 9); }
+function nowTs() { return (typeof window !== 'undefined' && window.__NOW__) ? window.__NOW__() : Date.now(); }
+function nowDate() { return new Date(nowTs()); }
+function dkey(d) { d = d || nowDate(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function fromKey(k) { var p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0); }
+function addDays(k, n) { var d = fromKey(k); d.setDate(d.getDate() + n); return dkey(d); }
+function diffDays(a, b) { var x = fromKey(a), y = fromKey(b); return Math.round((Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) - Date.UTC(y.getFullYear(), y.getMonth(), y.getDate())) / 864e5); }
+function todayKey() { return dkey(nowDate()); }
+function nowMin() { var d = nowDate(); return d.getHours() * 60 + d.getMinutes(); }
+function toMin(hhmm) { var p = String(hhmm || '0:0').split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
+function toHHMM(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+function fmt12(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; h = h % 12; if (h === 0) h = 12; return h + ':' + pad2(mm) + ' ' + ap; }
+function durText(m) { m = Math.round(m); if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r + ' min' : ''); }
+function mmss(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + pad2(sec % 60); }
+var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var DOWL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dateLabel(k) { var d = fromKey(k); return DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function dayOfYear(k) { var d = fromKey(k); return Math.floor((d - new Date(d.getFullYear(), 0, 0, 12)) / 864e5); }
+function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : 0; }
+function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function download(name, text, type) {
+  try {
+    var blob = new Blob([text], { type: type || 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000); return true;
+  } catch (e) { return false; }
+}
+
+/* --- 10_data --- */
+/* ===== Content: sessions, awareness, memory, guides ===== */
+function ex(n, sec, say, o) { var r = { n: n, sec: sec, say: say || n }; if (o) for (var k in o) r[k] = o[k]; return r; }
+function rst(sec, say) { return { n: 'Rest', sec: sec, say: say || 'Rest. Breathe easily.', rest: true }; }
+function pc(n, sec, i, h, o, h2, say, lab) { return { n: n, sec: sec, say: say || n, pace: { i: i, h: h || 0, o: o, h2: h2 || 0, lab: lab || null } }; }
+function rot(n, parts, gap, intro) { var c = parts.map(function (p, i) { return [i * gap + (intro ? 4 : 0), p]; }); return { n: n, sec: parts.length * gap + (intro ? 4 : 0), say: intro || '', cues: c, quiet: true }; }
+var NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty one', 'twenty two', 'twenty three', 'twenty four', 'twenty five', 'twenty six', 'twenty seven'];
+function countdown(n, from, gap) { var c = [], i; for (i = from; i >= 1; i--) c.push([(from - i) * gap + 4, NUMW[i] + ', breathing in. ' + NUMW[i] + ', breathing out.']); return { n: n, sec: from * gap + 4, say: 'Count backwards from ' + NUMW[from] + ' to one. Breathe in, breathe out, and say the number in your mind.', cues: c, quiet: true }; }
+var SUN = ['Pranamasana, prayer pose. Breathe out.', 'Hasta Uttanasana. Breathe in, arms up.', 'Padahastasana. Breathe out, fold forward.', 'Ashwa Sanchalanasana. Breathe in, step LEG back.', 'Hold the breath. Plank or mountain.', 'Ashtanga Namaskara. Breathe out, knees chest chin.', 'Bhujangasana. Breathe in, cobra.', 'Parvatasana. Breathe out, hips up and back.', 'Ashwa Sanchalanasana. Breathe in, step LEG forward.', 'Padahastasana. Breathe out, fold.', 'Hasta Uttanasana. Breathe in, rise with arms up.', 'Pranamasana. Breathe out, hands to heart.'];
+function sunHalf(side) { var c = SUN.map(function (t, i) { return [i * 5, t.replace('LEG', side)]; }); return { n: 'Sun salutation: ' + side + ' leg back', sec: 60, say: 'Next round, ' + side + ' leg back.', cues: c }; }
+var SESSIONS = [
+  { id: 'coherent', t: 'Coherent breathing 5-5', cat: 'breath', desc: 'Slow, even breathing at about six breaths a minute. Calms the nervous system and steadies the mind before study or sleep.', steps: [ex('Settle', 20, 'Sit comfortably with a long spine. Close your eyes. Relax your jaw and shoulders.'), pc('Breathe in 5, out 5', 280, 5, 0, 5, 0, 'Breathe in through the nose, and out through the nose, at an even pace. Follow the circle.'), ex('Rest', 20, 'Let the breath return to normal. Notice how you feel.', { quiet: true })] },
+  { id: 'box', t: 'Box breathing 4-4-4-4', cat: 'breath', desc: 'Equal in, hold, out, hold. Steady focus at your desk or before a tough task.', steps: [ex('Settle', 15, 'Sit tall. Soft shoulders. Exhale fully.'), pc('Box breathing', 240, 4, 4, 4, 4, 'In for four, hold for four, out for four, hold for four.'), ex('Rest', 15, 'Breathe normally. Notice the calm.', { quiet: true })] },
+  { id: 'b478', t: '4-7-8 wind-down breath', cat: 'breath', desc: 'A long exhale to help you drop into sleep. Stop if you feel light-headed.', steps: [ex('Settle', 20, 'Lie down or sit back comfortably. Place the tongue tip behind the upper front teeth.'), pc('4-7-8 breathing', 228, 4, 7, 8, 0, 'Breathe in through the nose for four. Hold for seven. Breathe out slowly through the mouth for eight.'), ex('Rest', 30, 'Breathe naturally. Let your body feel heavy.', { quiet: true })] },
+  { id: 'nadi', t: 'Nadi Shodhana (alternate nostril)', cat: 'breath', desc: 'Balances the breath. Right hand in Vishnu mudra: thumb and ring finger work the nostrils.', steps: [ex('Settle', 25, 'Sit tall. Right hand in Vishnu mudra. Left hand rests on your knee. Exhale fully.'), pc('Alternate nostril, 4 in, 6 out', 360, 4, 0, 6, 0, 'Close the right nostril, breathe in through the left. Switch, breathe out through the right. Breathe in right, switch, out left. Keep it gentle, no strain.', [['Inhale left', 'Exhale right'], ['Inhale right', 'Exhale left']]), ex('Rest', 25, 'Hands down. Breathe naturally. Notice both nostrils open.', { quiet: true })] },
+  { id: 'bhramari', t: 'Bhramari (humming bee breath)', cat: 'breath', desc: 'Humming exhale. Soothes anxiety, good before sleep or study.', steps: [ex('Settle', 20, 'Sit tall. Close your eyes. Plug the ears gently with the fingers, or rest hands on your lap.'), pc('Hum out for 8', 220, 4, 0, 8, 0, 'Breathe in through the nose for four. Breathe out humming like a bee for eight.'), ex('Silence', 40, 'Stay silent. Feel the vibration settle.', { quiet: true })] },
+  { id: 'belly', t: 'Belly (diaphragmatic) breathing', cat: 'breath', desc: 'Trains the diaphragm and deep core together. Great before core work.', steps: [ex('Set up', 25, 'Lie on your back, knees bent. One hand on the chest, one on the belly.'), pc('Belly breath, 4 in, 6 out', 240, 4, 0, 6, 0, 'Breathe in through the nose and let the belly rise. Breathe out slowly and draw the navel gently towards the spine.'), ex('Brace practice', 30, 'Breathe out and gently tighten the lower belly as if zipping up tight jeans. Hold lightly, keep breathing.'), ex('Rest', 15, 'Relax everything.', { quiet: true })] },
+  { id: 'kapala', t: 'Kapalabhati (skull-shining breath)', cat: 'breath', avoidPeriod: true, desc: 'Fast, forceful exhales. Skip during your period, pregnancy, high blood pressure, or if dizzy. Learn it from your teacher first.', steps: [ex('Settle', 20, 'Sit tall. Take two slow deep breaths. This is a strong practice: stop if you feel dizzy.'), pc('Round 1: quick exhales', 30, 0.6, 0, 0.6, 0, 'Round one. Short sharp exhales through the nose, belly pulses in. Begin.'), ex('Rest', 30, 'Breathe slowly and normally.', { quiet: true }), pc('Round 2: quick exhales', 30, 0.6, 0, 0.6, 0, 'Round two. Begin.'), ex('Rest', 30, 'Breathe slowly and normally.', { quiet: true }), pc('Round 3: quick exhales', 30, 0.6, 0, 0.6, 0, 'Round three. Begin.'), ex('Settle', 45, 'Close your eyes. Breathe naturally. Feel the lightness.', { quiet: true })] },
+  { id: 'wake_flow', t: 'Wake-up flow', cat: 'yoga', desc: 'A soft 10-minute flow to wake the spine and joints. Safe on any day, including period days.', steps: [ex('Neck and shoulder rolls', 60, 'Sit tall. Slowly roll your neck each way, then roll the shoulders back.'), ex('Cat and cow', 80, 'Come to hands and knees. Breathe in, lift the chest and tailbone. Breathe out, round the spine.'), ex('Thread the needle, right', 40, 'Slide the right arm under the left, rest on the shoulder and ear. Breathe.', { half: 1 }), ex('Thread the needle, left', 40, 'Switch sides. Slide the left arm under.', { half: 1 }), ex('Child pose', 45, 'Sit back on your heels, arms long. Breathe into the back.'), ex('Down dog, easy', 50, 'Tuck toes, lift hips. Bend knees as much as you like. Pedal the feet.'), ex('Forward fold', 60, 'Walk the hands back. Hang heavy. Let the head drop. Soft knees.'), ex('Roll up to mountain', 40, 'Roll up slowly, one bone at a time. Stand tall, feet grounded.'), ex('Side stretch, right', 35, 'Right arm up and over to the left. Breathe into the right ribs.', { half: 1 }), ex('Side stretch, left', 35, 'Left arm up and over to the right.', { half: 1 }), ex('Standing twist', 50, 'Hands at heart. Gently twist right, then left, with the breath.'), ex('Chair pose', 40, 'Bend the knees, sit back, arms up. Hold and breathe.'), ex('Mountain, close', 40, 'Stand tall with hands at the heart. Set an intention for the day.', { quiet: true })] },
+  { id: 'surya6', t: 'Sun salutation: 3 full rounds', cat: 'yoga', avoidPeriod: false, desc: 'Six half-rounds, three on each leg. Warms the body and lifts your heart rate. On period days choose the gentle flow instead.', steps: [ex('Warm up', 90, 'Stand tall. Roll the shoulders, circle the hips, loosen the wrists and ankles.'), sunHalf('right'), sunHalf('left'), sunHalf('right'), sunHalf('left'), sunHalf('right'), sunHalf('left'), ex('Cool down', 90, 'Stand with eyes closed. Feel the heartbeat settle. Slow breath in, slow breath out.', { quiet: true }), ex('Savasana', 90, 'Lie on your back. Let everything go.', { quiet: true })] },
+  { id: 'core_a', t: 'Core strength A (beginner)', cat: 'core', desc: 'Dead bug, bird dog, bridge, knee planks and boat pose with rests. Builds the deep core safely. 3 to 4 times a week.', steps: [ex('Belly breath warm-up', 60, 'Lie on your back, knees bent. Breathe in, belly rises. Breathe out, draw the navel in.'), ex('Pelvic tilts', 40, 'Breathe out and tilt the pelvis so the lower back melts into the floor. Breathe in and release.'), ex('Dead bug, slow', 45, 'Arms to the ceiling, knees over hips. Lower opposite arm and leg slowly. Keep the lower back down.'), rst(15), ex('Bird dog, right arm left leg', 30, 'On hands and knees. Reach the right arm and left leg long. Hold. Hips level.', { half: 1 }), ex('Bird dog, left arm right leg', 30, 'Switch sides. Reach the left arm and right leg.', { half: 1 }), rst(15), ex('Glute bridge', 45, 'Press the feet down, lift hips, squeeze the glutes. Slow up, slow down.'), rst(15), ex('Knee plank', 25, 'Forearms down, knees down. Long line head to knee. Squeeze belly and glutes.'), rst(15), ex('Side plank on knees, right', 20, 'Right forearm down, knees bent. Lift the hips. Stay long.', { half: 1 }), ex('Side plank on knees, left', 20, 'Switch to the left side.', { half: 1 }), rst(15), ex('Reverse crunch', 35, 'Breathe out, curl the knees towards the chest, lift the hips a little. Slow control.'), rst(15), ex('Boat pose, knees bent', 25, 'Sit, lean back a little, lift the feet. Keep the chest lifted. Breathe.'), rst(15), ex('Knee plank, again', 25, 'Back to the knee plank. Stay strong.'), ex('Child pose', 45, 'Sit back. Soften the belly. Breathe.', { quiet: true }), ex('Supine twist', 60, 'Lie down, drop knees to one side, then the other. Relax the spine.', { quiet: true })] },
+  { id: 'core_b', t: 'Core strength B (progressive)', cat: 'core', avoidPeriod: true, desc: 'Full plank, side plank, bicycle, leg lowers, hollow hold, mountain climbers. Use after 3-4 weeks of Core A. Skip on heavy period days.', steps: [ex('Cat and cow warm-up', 60, 'Hands and knees. Mobilise the spine with your breath.'), ex('Belly breath and brace', 40, 'On your back. Breathe out and brace the lower belly gently.'), ex('Plank', 40, 'Forearm plank. Long line. Squeeze belly, glutes, thighs. Breathe steadily.'), rst(20), ex('Side plank, right', 30, 'Stack the feet or stagger them. Lift the hips. Top arm reaches up.', { half: 1 }), ex('Side plank, left', 30, 'Switch sides.', { half: 1 }), rst(20), ex('Bicycle crunch, slow', 45, 'Hands behind the head. Rotate the ribcage towards the opposite knee. Slow and controlled.'), rst(15), ex('Leg lowers', 40, 'Legs to the ceiling. Lower slowly, only as far as the lower back stays flat.'), rst(20), ex('Hollow hold', 25, 'Arms overhead, legs low, belly scooped in. Lower back pressed down.'), rst(20), ex('Mountain climbers, slow', 40, 'High plank. Draw one knee to the chest, then switch. Slow and controlled.'), rst(20), ex('Russian twist', 40, 'Sit, lean back, feet down or up. Rotate the ribcage, not just the arms.'), rst(15), ex('Bridge march', 40, 'Hips up. Lift one foot, then the other, hips stay level.'), rst(15), ex('Plank, final', 35, 'Last plank. Breathe. You can drop to the knees if form slips.'), ex('Child pose', 50, 'Rest. Breathe into the back.', { quiet: true }), ex('Supine twist', 60, 'Release the spine one side at a time.', { quiet: true })] },
+  { id: 'belly_burn', t: 'Yoga-cardio fat burner', cat: 'cardio', avoidPeriod: true, desc: 'Fast sun salutations, chair pulses, skaters and knee drives. Raises your heart rate while building the legs and core. Skip on heavy period days or when tired.', steps: [ex('Warm up', 90, 'March in place, arm circles, hip circles, light bounces. Wake the body.'), sunHalf('right'), sunHalf('left'), ex('Chair pulses', 40, 'Sit back into chair pose. Pulse up and down small. Keep the chest lifted.'), ex('Skaters', 40, 'Hop or step side to side, swing the arms. Keep the knees soft.'), rst(20), ex('High knees or marching', 40, 'Drive the knees up fast or march if you want low impact. Arms pump.'), ex('Squat to reach', 40, 'Squat, then stand and reach up. Keep the belly engaged.'), rst(20), ex('Mountain climbers', 35, 'High plank, alternate knees to chest. Keep the hips low and steady.'), ex('Lunge twist, right', 30, 'Step forward into a lunge and twist over the front knee.', { half: 1 }), ex('Lunge twist, left', 30, 'Switch sides.', { half: 1 }), rst(20), ex('Chair pulses, round 2', 40, 'Sink back again. You are doing great.'), ex('Skaters, round 2', 40, 'Side to side with energy.'), rst(20), ex('Plank hold', 30, 'Lower to the forearms. Hold strong, breathe.'), ex('Cool down walk', 60, 'Walk slowly. Let the breath settle.', { quiet: true }), ex('Forward fold and hang', 60, 'Fold. Let the head hang heavy. Shake out the arms.', { quiet: true }), ex('Savasana', 90, 'Lie down. Eyes closed. Let the heartbeat slow.', { quiet: true })] },
+  { id: 'flow_gentle', t: 'Gentle flow', cat: 'yoga', desc: 'Slow, mobility-focused yoga for a steady day. Calm and strengthening.', steps: [ex('Centre and breathe', 60, 'Sit comfortably. Three slow breaths.'), ex('Cat and cow', 70, 'Round and arch the spine with the breath.'), ex('Down dog to plank, slow', 60, 'Move between down dog and plank with the breath.'), ex('Low lunge, right', 45, 'Right foot forward, back knee down. Lift the chest and breathe.', { half: 1 }), ex('Low lunge, left', 45, 'Switch sides.', { half: 1 }), ex('Warrior two, right', 40, 'Wide stance, right knee bent over the ankle, arms long.', { half: 1 }), ex('Warrior two, left', 40, 'Switch sides.', { half: 1 }), ex('Triangle pose, right', 35, 'Lengthen over the front leg. Hand to shin. Top arm up.', { half: 1 }), ex('Triangle pose, left', 35, 'Switch sides.', { half: 1 }), ex('Tree pose, right', 30, 'Balance on the left foot, right foot to the calf or thigh. Hands at heart.', { half: 1 }), ex('Tree pose, left', 30, 'Balance on the right foot.', { half: 1 }), ex('Seated forward fold', 60, 'Sit with legs long. Fold from the hips. Breathe.'), ex('Supine twist', 70, 'Lie down. Knees to the right, then left.', { quiet: true }), ex('Savasana', 120, 'Lie flat. Eyes closed. Let go.', { quiet: true })] },
+  { id: 'period_yoga', t: 'Period-friendly yoga', cat: 'yoga', safePeriod: true, desc: 'Restorative poses for cramps and low energy: no inversions, no deep twists or strong core work. Props: cushion or bolster.', steps: [ex('Settle in', 45, 'Sit comfortably or lie down. Place a hand on the lower belly. Let the breath be easy.'), ex('Child pose, knees wide', 90, 'Knees wide, big toes together, torso over a cushion. Breathe into the lower back.'), ex('Cat and cow, very slow', 70, 'Move slowly with the breath. Only as far as is comfortable.'), ex('Bound angle sitting', 70, 'Soles of the feet together, sit tall, fold forward slightly. Hold with soft breathing.'), ex('Reclined bound angle', 110, 'Lie back, soles together, knees fall out. Support the knees with cushions. Hands on the belly.'), ex('Gentle supine twist, right', 40, 'Knees to the right. Shoulders flat. Easy.', { half: 1 }), ex('Gentle supine twist, left', 40, 'Switch sides, only if it feels good.', { half: 1 }), ex('Legs on a chair or bolster', 110, 'Rest the calves on a chair or bolster, hips on the floor. Close the eyes.'), ex('Savasana with belly breathing', 120, 'Lie flat. Warm hands on the lower belly. Breathe in and out slowly.', { quiet: true })] },
+  { id: 'desk_reset', t: 'Desk reset (5 min)', cat: 'yoga', safePeriod: true, desc: 'Chair-based stretches for neck, shoulders, wrists and back. Eyes too.', steps: [ex('Neck tilts', 40, 'Sit tall. Tilt the right ear towards the right shoulder, then the left. Slow.'), ex('Shoulder rolls', 30, 'Roll both shoulders up, back and down. Open the chest.'), ex('Wrist and finger stretch', 40, 'Extend an arm, palm facing up, gently draw the fingers back. Switch hands.'), ex('Seated cat and cow', 40, 'Hands on knees. Arch and round the spine with the breath.'), ex('Seated twist', 50, 'Turn to one side, hand on the chair back, then switch.'), ex('Chest opener', 30, 'Clasp the hands behind you, lift the chest.'), ex('Palming the eyes', 40, 'Rub your palms warm. Cup them over your closed eyes. Look into the dark. Breathe.', { quiet: true }), ex('Stand and look far', 30, 'Stand up. Look at the farthest thing you can see for twenty seconds.', { quiet: true })] },
+  { id: 'wind_yoga', t: 'Evening wind-down yoga', cat: 'yoga', safePeriod: true, desc: 'Slow stretches to release the day before sleep. Pair with the nidra or 4-7-8 breath.', steps: [ex('Seated side bends', 50, 'Sit, one hand on the floor, other arm up. Breathe into the side ribs, both sides.'), ex('Seated forward fold', 70, 'Legs long. Fold forward. Let the head hang.'), ex('Happy baby', 50, 'On your back, hold the feet, knees wide. Rock gently.'), ex('Supine twist', 70, 'Drop the knees to one side, then the other.'), ex('Legs on a chair or bolster', 100, 'Calves on a chair. Close the eyes. Breathe slowly.', { quiet: true }), ex('Savasana', 90, 'Lie flat. Release the day.', { quiet: true })] },
+  { id: 'dance_party', t: 'Dance cardio', cat: 'dance', avoidPeriod: false, desc: 'Free-style dancing to your own songs. Add your music in the session settings.', steps: [ex('Warm up', 150, 'Start easy. Sway, roll the shoulders, step side to side. Turn up the music.'), ex('Dance one: groove', 210, 'Let loose. Big arms, big steps. Let the music move you.'), ex('Dance two: power', 210, 'Raise the energy. Add jumps or stomps, swing the hips.'), rst(30, 'Water break. Walk it off.'), ex('Dance three: freestyle', 210, 'Anything goes. Use the whole room.'), ex('Dance four: finish strong', 180, 'Give it everything for the last song.'), ex('Cool down', 150, 'Slow the tempo. Arms float down. Breathe slowly.', { quiet: true }), ex('Stretch', 90, 'Stretch the calves, hips and shoulders.', { quiet: true })] },
+  { id: 'dance_gentle', t: 'Gentle dance', cat: 'dance', safePeriod: true, desc: 'Soft swaying and flowing movement to your favourite slow songs. Lifts the mood without strain.', steps: [ex('Sway', 120, 'Stand and sway. Let the shoulders and hips loosen.'), ex('Flow dance', 240, 'Let the arms flow with the music. Gentle steps, no jumping.'), ex('Heart opener', 120, 'Open the arms wide as you inhale. Hug yourself as you exhale.'), ex('Slow down', 120, 'Slow, small movements. Close your eyes.', { quiet: true })] },
+  { id: 'hair_yoga', t: 'Scalp and circulation flow', cat: 'yoga', safePeriod: true, desc: 'Gentle forward folds, scalp massage and breathing to relax stress. Stress management helps hair health. It does not regrow hair by itself.', steps: [ex('Scalp massage', 120, 'Using your fingertips, make small circles over the whole scalp. Medium pressure. Add a little oil if you like.'), ex('Standing forward fold', 60, 'Feet hip-width, soft knees. Let the head hang. Breathe.'), ex('Down dog, easy', 50, 'Hips high, knees bent, head between the arms.'), ex('Rabbit pose', 40, 'Kneel, hold the heels, tuck the chin and round forward. Rest the crown gently. Skip if neck feels sore.'), ex('Child pose', 50, 'Forehead down, arms long.'), ex('Alternate nostril breath', 180, 'Slow breathing. Calm the stress response.', { quiet: true }), ex('Savasana', 90, 'Lie flat. Relax the scalp, forehead and jaw.', { quiet: true })] },
+  { id: 'swim_cool', t: 'Post-swim cool-down', cat: 'yoga', safePeriod: true, desc: 'Stretch the shoulders, back and hips after swimming. 5 minutes.', steps: [ex('Shoulder stretch', 40, 'Cross one arm over your chest and hold. Switch.'), ex('Triceps stretch', 40, 'Elbow up, hand down your back. Switch.'), ex('Chest opener', 30, 'Clasp the hands behind you, lift the chest.'), ex('Child pose', 50, 'Sit back. Breathe.'), ex('Figure-four stretch', 70, 'On your back, ankle over the opposite knee. Switch sides.'), ex('Hamstring stretch', 50, 'Legs long, reach to the feet.', { quiet: true })] },
+  { id: 'nidra20', t: 'Yoga Nidra 20 min', cat: 'nidra', safePeriod: true, desc: 'Guided deep relaxation. Lie down, stay awake, follow the voice. Replaces about an hour of sleep in feeling, but it does not replace night sleep.', steps: [ex('Settle', 90, 'Lie on your back. Arms a little away from the body, palms up. Cover yourself if cold. Close your eyes. Take a long breath in and a long sigh out. Decide to stay awake and still.', { quiet: true }), ex('Sankalpa', 60, 'Silently repeat your resolve, one short positive sentence in the present tense. For example: I am calm, strong and healthy. Say it three times with feeling.', { quiet: true }), rot('Right side of the body', ['Right hand thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Palm', 'Back of the hand', 'Wrist', 'Forearm', 'Elbow', 'Upper arm', 'Shoulder', 'Armpit', 'Waist', 'Hip', 'Thigh', 'Knee', 'Calf', 'Ankle', 'Heel', 'Sole of the foot', 'Toes'], 6, 'Now move your awareness through the body. Just notice each part as I name it.'), rot('Left side of the body', ['Left hand thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Palm', 'Back of the hand', 'Wrist', 'Forearm', 'Elbow', 'Upper arm', 'Shoulder', 'Armpit', 'Waist', 'Hip', 'Thigh', 'Knee', 'Calf', 'Ankle', 'Heel', 'Sole of the foot', 'Toes'], 6, 'Now the left side.'), rot('Back of the body', ['Both heels', 'Calves', 'Thighs', 'Buttocks', 'Lower back', 'Middle back', 'Upper back', 'Shoulder blades', 'Back of the head'], 6, 'Now the back of the body.'), rot('Front of the body', ['Top of the head', 'Forehead', 'Eyebrows', 'Eyes', 'Nose', 'Cheeks', 'Lips', 'Chin', 'Throat', 'Chest', 'Upper belly', 'Navel', 'Lower belly'], 6, 'Now the front of the body.'), ex('Whole body', 60, 'Feel the whole body at once. The whole body is lying here. Floor beneath. Skin all around.', { quiet: true }), countdown('Breath counting', 15, 12), ex('Heavy and light', 90, 'Feel your body becoming heavy, heavy like a stone. Now light as a feather. Now warm. Now pleasantly cool. Let each feeling come and go.', { quiet: true }), ex('Visualisation', 150, 'Imagine a quiet place: a calm lake at sunrise, soft light, gentle air, birdsong far away. Rest there. Let the picture be vivid and easy. You are safe and at peace.', { quiet: true }), ex('Sankalpa again', 60, 'Repeat your resolve silently three times. Plant it like a seed.', { quiet: true }), ex('Return', 90, 'Start to feel the breath again. Deepen it. Move the fingers and toes. Stretch. When you are ready, roll to your side and slowly open your eyes.', { quiet: true })] },
+  { id: 'nidra10', t: 'Yoga Nidra 10 min', cat: 'nidra', safePeriod: true, desc: 'A short version for class mornings or tired afternoons. Great as a 10-minute reset.', steps: [ex('Settle', 50, 'Lie down. Get comfortable. Long breath in, long sigh out. Stay awake, stay still.', { quiet: true }), ex('Sankalpa', 30, 'Silently repeat your resolve three times.', { quiet: true }), rot('Rotation of awareness', ['Right hand', 'Right arm', 'Right leg', 'Right foot', 'Left hand', 'Left arm', 'Left leg', 'Left foot', 'Back', 'Belly', 'Chest', 'Shoulders', 'Neck', 'Face', 'Whole head', 'Whole body'], 6, 'Move your awareness through the body as I name each part.'), countdown('Breath counting', 9, 12), ex('Calm picture', 70, 'Imagine something calm and bright: a quiet lake or a green hill. Rest there.', { quiet: true }), ex('Sankalpa again', 30, 'Repeat your resolve three times.', { quiet: true }), ex('Return', 60, 'Deepen the breath. Wiggle the fingers and toes. Stretch. Slowly open the eyes.', { quiet: true })] },
+  { id: 'bodyscan', t: 'Body scan', cat: 'nidra', safePeriod: true, desc: 'Move attention from head to toes. Releases tension and trains awareness.', steps: [ex('Settle', 45, 'Lie down or sit. Close your eyes. Three slow breaths.', { quiet: true }), rot('Scan from head to toe', ['Top of the head', 'Forehead', 'Eyes', 'Jaw', 'Neck', 'Shoulders', 'Arms', 'Hands', 'Chest', 'Belly', 'Lower back', 'Hips', 'Thighs', 'Knees', 'Calves', 'Feet'], 20, 'Bring your attention to each part. Notice sensations without trying to change them.'), ex('Whole body breathing', 90, 'Feel the whole body breathing. Rest here.', { quiet: true }), ex('Return', 45, 'Move your fingers and toes. Open the eyes slowly.', { quiet: true })] },
+  { id: 'mind_breath', t: 'Mindfulness of breath', cat: 'mind', safePeriod: true, desc: 'Follow the natural breath. When the mind wanders, notice and return. That is the practice.', steps: [ex('Settle', 45, 'Sit upright. Let the hands rest. Close the eyes or soften the gaze. Feel the seat and the feet.', { quiet: true }), ex('Follow the breath', 240, 'Rest your attention on the breath at the nostrils or the belly. When the mind wanders, notice it, and come back gently.', { quiet: true, cues: [[90, 'If the mind has wandered, that is fine. Return to the breath.'], [180, 'Keep coming back, with kindness.']] }), ex('Open awareness', 120, 'Let the attention widen to include sounds and sensations. Simply notice.', { quiet: true }), ex('Close', 45, 'Take a deeper breath. Gently open your eyes.', { quiet: true })] },
+  { id: 'metta', t: 'Loving-kindness (metta)', cat: 'mind', safePeriod: true, desc: 'Phrases of goodwill for yourself, a loved one, a neutral person, and everyone. Builds warmth and patience.', steps: [ex('Settle', 40, 'Sit comfortably. Hand on the heart. Breathe slowly.', { quiet: true }), ex('For yourself', 80, 'Silently say: may I be safe. May I be healthy. May I be happy. May I live with ease.', { quiet: true }), ex('For someone you love', 80, 'Picture them. May you be safe. May you be healthy. May you be happy. May you live with ease.', { quiet: true }), ex('For a neutral person', 70, 'Think of someone you barely know. May you be safe, healthy, happy, at ease.', { quiet: true }), ex('For everyone', 80, 'Extend to everyone. May all beings be safe, healthy, happy, at ease.', { quiet: true }), ex('Rest', 40, 'Rest in the feeling. Slowly open your eyes.', { quiet: true })] },
+  { id: 'om', t: 'Om chanting', cat: 'mind', safePeriod: true, desc: 'Chant Om on a long exhale. A good mood and focus practice.', steps: [ex('Settle', 40, 'Sit tall. Eyes closed. Three slow breaths.'), pc('Chant Om', 170, 4, 0, 8, 0, 'Breathe in for four. Chant Om on the exhale, A, U, M. Let the sound vibrate through the chest and head.'), ex('Silence', 80, 'Stay in silence. Feel the echo of the sound.', { quiet: true })] },
+  { id: 'trataka', t: 'Trataka (steady gazing)', cat: 'mind', safePeriod: true, desc: 'Gaze at a candle flame or a dot on the wall. Trains focus and memory. Skip if you have eye problems or epilepsy.', steps: [ex('Set up', 40, 'Place a candle or a dot at eye level, arm-length away. Sit steady.'), ex('Gaze', 150, 'Gaze at the flame without blinking if you can. When the eyes water, close them gently.', { quiet: true }), ex('Afterimage', 90, 'Close your eyes. Hold the image of the flame between the eyebrows.', { quiet: true }), ex('Palming', 40, 'Rub the palms warm. Cup them over closed eyes.', { quiet: true })] },
+  { id: 'aware_walk', t: 'Mindful walk (10 min)', cat: 'mind', safePeriod: true, desc: 'A phone-free walk with prompts: sights, sounds, people, body. Builds everyday awareness.', steps: [ex('Start slowly', 60, 'Start walking. Feel your feet touch the ground. Heel, ball, toes.'), ex('Sights', 120, 'Notice five colours around you. Notice one thing you have never seen here before.'), ex('Sounds', 120, 'Listen to the farthest sound. Then the nearest. Then the space between them.'), ex('People', 120, 'Quietly notice people around you: how they walk, how they carry things, their expressions. Send them a silent good wish.'), ex('Body', 90, 'Notice your posture, your breath, your arms swinging. Relax your shoulders.'), ex('Wrap up', 60, 'Stop. Take one slow breath. Recall three things you noticed today.', { quiet: true })] },
+  { id: 'senses54321', t: '5-4-3-2-1 grounding', cat: 'mind', safePeriod: true, desc: 'A quick sensory reset for stress or a racing mind. 3 minutes.', steps: [ex('Five things you see', 40, 'Look around. Name five things you can see.'), ex('Four things you can touch', 35, 'Name four things you can feel: fabric, the chair, the air on your skin.'), ex('Three things you hear', 35, 'Listen. Name three sounds.'), ex('Two things you smell', 25, 'Notice two smells. Or imagine two you love.'), ex('One thing you taste', 20, 'Notice one taste in your mouth, or imagine your favourite.'), ex('Breathe', 25, 'Take one slow, deep breath.', { quiet: true })] }
+];
+var SESSBY = {}; SESSIONS.forEach(function (s) { s.mins = Math.round(s.steps.reduce(function (a, x) { return a + x.sec; }, 0) / 60); SESSBY[s.id] = s; });
+var SCAT = { breath: 'Breathing', yoga: 'Yoga', core: 'Core', cardio: 'Cardio', dance: 'Dance', nidra: 'Yoga Nidra', mind: 'Mind' };
+function stepsOf(id) { var o = S && S.cues[id]; return (o && o.length) ? o : SESSBY[id].steps; }
+var AWARE = [
+  { id: 'a1', when: 'commute', title: 'Three new things', how: 'On your route, find three things you have never noticed before: a sign, a tree, a shopfront, a colour.' },
+  { id: 'a2', when: 'commute', title: 'Colour hunt', how: 'Pick a colour for the day. Count how many things of that colour you spot on the way.' },
+  { id: 'a3', when: 'commute', title: 'Sounds map', how: 'Close your attention around sound for two minutes: the farthest, the nearest, and the sound in between.' },
+  { id: 'a4', when: 'commute', title: 'Watch how people walk', how: 'Observe walking styles, bags, expressions. No judging, just noticing. Send a silent good wish to two strangers.' },
+  { id: 'a5', when: 'commute', title: 'Kindness spotting', how: 'Spot three small kind acts: a held door, a smile, someone giving way.' },
+  { id: 'a6', when: 'commute', title: 'Sky and trees', how: 'Look up. Notice the sky, clouds or light and one tree. Take one long breath looking at them.' },
+  { id: 'a7', when: 'commute', title: 'Signal pause', how: 'At every stop, check posture and breath: drop the shoulders, unclench the jaw, breathe out long.' },
+  { id: 'a8', when: 'commute', title: 'Read the street', how: 'Read five boards or posters, then close your eyes later and recall them. This trains memory.' },
+  { id: 'a9', when: 'commute', title: 'Smells and air', how: 'Notice the air: cool or warm, which smells come and go. Name each without judging.' },
+  { id: 'a10', when: 'commute', title: 'Phone-free ride', how: 'Keep the phone away for the first ten minutes. Notice what your mind reaches for.' },
+  { id: 'b1', when: 'anytime', title: 'Active listening', how: 'In your next conversation, do not interrupt. Listen to the whole sentence, then repeat the gist in your own words before you reply.' },
+  { id: 'b2', when: 'anytime', title: 'Notice a person closely', how: 'Pick one colleague or family member. Notice three new things about them: their eyes, their tone, what makes them light up.' },
+  { id: 'b3', when: 'anytime', title: 'One-task rule', how: 'For the next 20 minutes, do one thing only. No tabs, no phone. When the mind pulls away, come back.' },
+  { id: 'b4', when: 'anytime', title: 'First three bites', how: 'Eat the first three bites of your next meal in silence. Notice taste, texture, temperature.' },
+  { id: 'b5', when: 'anytime', title: '20-20-20 eyes', how: 'Every 20 minutes, look at something 20 feet away for 20 seconds. Blink fully.' },
+  { id: 'b6', when: 'anytime', title: 'Name the feeling', how: 'Pause and name your emotion in one word, then rate it 1 to 10. Naming calms the mind.' },
+  { id: 'b7', when: 'anytime', title: 'Thank someone specifically', how: 'Tell someone what exactly you appreciated: not "thanks" but "thanks for doing X, it helped me do Y".' },
+  { id: 'b8', when: 'anytime', title: 'Door-handle pause', how: 'Each time you touch a door handle today, take one slow breath before you open it.' },
+  { id: 'b9', when: 'anytime', title: 'Hear the tone', how: 'Today notice the tone of your voice. Is it soft or rushed? Slow your speech by one notch.' },
+  { id: 'b10', when: 'anytime', title: 'Notice your posture', how: 'Right now: feet, hips, spine, shoulders, jaw, tongue. Release whatever is tight.' },
+  { id: 'b11', when: 'anytime', title: 'Learn one new fact', how: 'Learn one fact about the human body or yoga today. Write it in one line. Teach it to your husband tonight.' },
+  { id: 'b12', when: 'anytime', title: 'Take the new way', how: 'Do one routine thing differently today: a new path, a different hand, a new tea. Novelty trains attention.' },
+  { id: 'c1', when: 'eve', title: 'Backward replay', how: 'Replay your day backwards, from now to the morning, in as much detail as you can. Great for memory.' },
+  { id: 'c2', when: 'eve', title: 'Recall five images', how: 'Without looking at anything, write five things you saw on the road today.' },
+  { id: 'c3', when: 'eve', title: 'Remember a name and a face', how: 'Recall the names of three people you met today and one detail about each.' }
+];
+var MEMTERMS = {
+  Anatomy: ['diaphragm', 'transversus abdominis', 'rectus abdominis', 'obliques', 'pelvic floor', 'psoas', 'multifidus', 'erector spinae', 'trapezius', 'latissimus dorsi', 'gluteus maximus', 'quadriceps', 'hamstrings', 'deltoid', 'rhomboids', 'serratus anterior', 'sternocleidomastoid', 'soleus', 'piriformis', 'iliopsoas'],
+  Philosophy: ['ahimsa', 'satya', 'asteya', 'brahmacharya', 'aparigraha', 'saucha', 'santosha', 'tapas', 'svadhyaya', 'ishvara pranidhana', 'chitta', 'vritti', 'samskara', 'pratyahara', 'dharana', 'dhyana', 'samadhi', 'prana', 'apana', 'nadi'],
+  Asana: ['tadasana', 'vrikshasana', 'trikonasana', 'bhujangasana', 'dhanurasana', 'setu bandhasana', 'balasana', 'paschimottanasana', 'ardha matsyendrasana', 'navasana', 'virabhadrasana', 'vajrasana', 'padmasana', 'shavasana', 'marjaryasana', 'utkatasana']
+};
+var BOOKS = [
+  { t: 'Light on Yoga', a: 'B.K.S. Iyengar', topic: 'Asana' },
+  { t: 'Yoga Anatomy', a: 'Leslie Kaminoff and Amy Matthews', topic: 'Anatomy' },
+  { t: 'The Key Muscles of Yoga', a: 'Ray Long', topic: 'Anatomy' },
+  { t: 'The Anatomy of Hatha Yoga', a: 'H. David Coulter', topic: 'Anatomy' },
+  { t: 'Asana Pranayama Mudra Bandha', a: 'Swami Satyananda Saraswati', topic: 'Practice' },
+  { t: 'Four Chapters on Freedom (Yoga Sutras)', a: 'Swami Satyananda Saraswati', topic: 'Philosophy' },
+  { t: 'Hatha Yoga Pradipika', a: 'Swatmarama (translation of your choice)', topic: 'Philosophy' },
+  { t: 'Raja Yoga', a: 'Swami Vivekananda', topic: 'Philosophy' },
+  { t: 'The Bhagavad Gita', a: 'Eknath Easwaran (translation)', topic: 'Philosophy' },
+  { t: 'Yoga Nidra', a: 'Swami Satyananda Saraswati', topic: 'Practice' },
+  { t: 'Atomic Habits', a: 'James Clear', topic: 'Lifestyle' }
+];
+/* ----- guides ----- */
+var GUIDES = {
+  core: { t: 'Belly fat and core strength', sub: 'What actually works, in order of impact', secs: [
+    { h: 'The honest picture', l: ['You cannot burn fat from one spot. Crunches strengthen the core, but belly fat falls when your whole-body fat falls.', 'At 58 kg and 155 cm your BMI is about 24, at the upper edge of healthy. A waist under half your height (about 77 cm) is the useful target. Track waist, not only weight.', 'Realistic pace: 0.25 to 0.5 kg a week, or 1 to 2 kg a month. Faster is usually muscle and water, and it rebounds.'] },
+    { h: 'The five levers, biggest first', l: ['Food: a modest deficit of roughly 250 to 300 kcal a day below your maintenance level, with 70 to 90 g protein. Do not crash diet: it costs muscle and hair.', 'Strength: core and full-body strength 3 to 4 times a week. Muscle raises your resting energy use.', 'Steps and cardio: 7,000 to 9,000 steps a day plus swimming, dance, or the yoga-cardio session 2 to 3 times a week.', 'Sleep: short sleep raises hunger hormones and belly-fat storage. Protect your 7.5 to 8 hours.', 'Stress: long-term stress raises cortisol, which favours belly fat. Breathwork, nidra and walks are part of the plan, not extras.'] },
+    { h: 'Core plan: 12 weeks', l: ['Weeks 1 to 4: Core A, 3 times a week. Add belly-breath bracing daily. Learn form first.', 'Weeks 5 to 8: Core A twice and Core B once a week. Add 5 seconds to each hold every week.', 'Weeks 9 to 12: Core B twice a week and Core A once. Add one extra round of plank and side plank.', 'Always: exhale on effort, keep the lower back safe, stop if you feel pain in the back or neck. Quality beats quantity.'] },
+    { h: 'Swimming for the core', l: ['Kicks and streamline posture train the deep core. Keep the belly gently drawn in and the hips high.', 'Swimming also lifts your heart rate with low joint stress. Two to three sessions a week is a solid base.'] },
+    { h: 'Daily habits that add up', l: ['Walk 10 minutes after lunch and dinner. This helps blood sugar and digestion.', 'Stand up and stretch each hour. A hunched desk posture weakens the core.', 'Finish dinner two hours before bed. Avoid sugary drinks. Water and herbal tea are fine.'] }
+  ] },
+  food: { t: 'What to eat', sub: 'Satvik vegetarian, built around protein, iron and fibre', secs: [
+    { h: 'Daily targets for you', l: ['Calories: about 1,500 to 1,600 kcal a day for gentle fat loss, about 15 percent below maintenance (see Your targets in the Body tab). Do not go below about 1,400.', 'Protein: 70 to 90 g, in 3 to 4 meals. Sources: dal, moong, chana, paneer, curd, milk, sprouts, tofu, soy chunks, nuts, seeds, sattu.', 'Fibre: half the plate vegetables, a fruit or two, whole grains such as jowar, ragi, oats, brown rice.', 'Water: about 2 to 2.5 litres. More on swimming days.', 'Strict satvik traditions skip onion and garlic. Use hing, ginger, jeera, ajwain and curry leaves for flavour.'] },
+    { h: 'A sample day', l: ['On waking: warm water with lemon or jeera.', 'Breakfast: moong dal chilla with mint chutney, or oats with milk, nuts and fruit, with a glass of curd or buttermilk.', 'Mid-morning: a fruit and 6 soaked almonds or 2 walnuts.', 'Lunch: 1 to 2 rotis (or millet), a bowl of dal, a big serving of sabzi, salad, curd.', 'Evening snack, before swimming: banana with peanut butter, or roasted chana or makhana. Afterwards: a glass of milk or a sattu drink.', 'Dinner (two hours before sleep): khichdi, or dal soup with sabzi and one roti, or paneer or tofu bhurji with vegetables.', 'Night, optional: warm milk with a pinch of turmeric.'] },
+    { h: 'By cycle phase', l: ['Period: warm, cooked, iron-rich meals. Spinach, beetroot, dates, jaggery, sesame, pomegranate, lentils. Add vitamin C (lemon, amla, orange) to help iron absorb. Ginger tea can ease cramps.', 'Follicular and ovulatory: you can eat a little more carbohydrate around workouts. Add fibre-rich foods and fresh salads.', 'Luteal and PMS: magnesium and calcium foods: pumpkin seeds, almonds, bananas, leafy greens, dairy. Cut down on salty and sugary snacks, which can worsen bloating and mood swings.'] },
+    { h: 'Rules of thumb', l: ['Protein at every meal. Aim for roughly 20 g each. It protects muscle and keeps you full.', 'Plate: half vegetables, a quarter protein, a quarter whole grain.', 'Do not skip breakfast on class mornings. Light bite before class, full breakfast after.', 'Check vitamin B12, D and ferritin yearly. Vegetarian diets often run low on B12 and iron.'] }
+  ] },
+  hair: { t: 'Healthy hair', sub: 'From the inside and the scalp', secs: [
+    { h: 'Eat for hair', l: ['Protein: hair is protein. Aim for at least 70 g a day. Low protein is a common reason for shedding.', 'Iron and ferritin: low ferritin is a leading cause of shedding in women. Eat iron-rich foods with vitamin C. Ask your doctor for a ferritin test before taking any iron supplement.', 'Vitamin B12 and D: vegetarians are often low in B12. Test and supplement only if your doctor says so.', 'Zinc: pumpkin seeds, sesame, chickpeas. Omega-3: flaxseed, chia, walnuts.', 'Biotin tablets help only if you are deficient. Food-first is the better plan.'] },
+    { h: 'Scalp and washing', l: ['Oil massage 1 to 2 times a week: warm coconut or bhringraj oil, 5 minutes of fingertip massage, leave 30 to 60 minutes, then wash with a mild shampoo.', 'Wash 2 to 3 times a week, or more if you sweat. A clean scalp matters. Use conditioner on the lengths, not the scalp.', 'Comb wet hair gently with a wide-tooth comb, from the ends up. Avoid tight ponytails and daily heat.'] },
+    { h: 'Swimming and chlorine', l: ['Wet your hair with fresh water before you swim, so it absorbs less chlorine. Wear a swim cap.', 'Rinse straight after the swim. Use a chlorine-removing shampoo once a week and a leave-in conditioner.', 'Dab on a little oil on the ends before the pool on swim days.'] },
+    { h: 'Lifestyle', l: ['Sleep and stress matter. High stress can push hair into a shedding phase a few months later.', 'Losing 50 to 100 hairs a day is normal.', 'See a doctor if shedding is sudden or heavy, you see patches, or it lasts more than 3 months. Ask about ferritin, thyroid (TSH), vitamin D, B12, and check for PCOS if your cycles are irregular.'] }
+  ] },
+  cycle: { t: 'Training with your cycle', sub: 'Adjust intensity, not commitment', secs: [
+    { h: 'Phases at a glance', l: ['Menstrual (days 1 to 5): lower energy for most people. Gentle yoga, walks, nidra. Skip inversions and intense core.', 'Follicular (to about day 12): energy rises. A great time for strength, new skills and core progressions.', 'Ovulatory (about 3 days): peak energy. Dance, power swims, harder core. Warm up well.', 'Luteal (until the next period): steady effort, yin and moderate strength. If PMS hits, reduce intensity, add rest, sleep early.'] },
+    { h: 'On period days', l: ['Swimming during your period is physically safe if you are comfortable with a tampon, cup or period swimwear. Skipping is also fine. The app treats those days as excused and never breaks your streak.', 'Choose period-friendly yoga, belly breathing, nidra and walking. Skip kapalabhati, agni sara, uddiyana, nauli and strong inversions.', 'Heat on the lower belly, hydration, magnesium-rich foods and extra sleep help.'] },
+    { h: 'When to see a doctor', l: ['Cycles shorter than 21 days or longer than 35, a missed period for 3 months, very heavy bleeding (soaking a pad an hour), severe pain, or sudden changes.', 'This app is a planner, not a medical device, and the cycle predictions are estimates. They are not for contraception.'] }
+  ] },
+  sleep: { t: 'Sleep and recovery', sub: 'Your 8 hours, even on class days', secs: [
+    { h: 'The class-day puzzle', l: ['Thursday and Friday classes start at 5:00, so you wake about 4:30. For 8 hours you would need to sleep at 8:30 pm.', 'Practical plan: in bed by 9:00 to 9:30 pm on Wednesday and Thursday (about 7 to 7.5 hours), plus a 10 to 20 minute Yoga Nidra rest after lunch on those days.', 'On weekends, wake within an hour of your weekday time. A steady rhythm matters more than lying in.'] },
+    { h: 'Wind-down checklist', l: ['Brush teeth after dinner and do not eat afterwards.', 'Screens away 45 minutes before bed. Dim the lights.', 'Do 4-7-8 breath or Yoga Nidra. A cool, dark, quiet room.', 'Phone on charge outside arm\'s reach.'] }
+  ] }
+};
+var DAYPARTS = [['Morning', 'rise'], ['Afternoon', 'work'], ['Evening', 'move'], ['Night', 'rest']];
+var DISCLAIMER = 'This app gives general wellness guidance, not medical advice. If you have pain, a medical condition, irregular cycles, or hair loss that worries you, talk to a doctor.';
+
+/* --- 20_core --- */
+/* ===== Core: state, storage, cycle, plan, rings, stats ===== */
+var KEY = 'lipi-rhythm:v1', MEM = null, S = null;
+function defaults() {
+  return {
+    v: 1, theme: 'auto', created: nowTs(), setupDone: false, tab: 'today',
+    set: {
+      name: 'Lipi', age: 29, wt: 58, ht: 155, sleepGoal: 8, wake: '06:00', wakeWeekend: '07:00',
+      officeStart: '08:00', officeEnd: '16:30', commute: 30, wfo: [1, 5],
+      cls: [4, 5], clsStart: '05:00', clsEnd: '07:00', clsName: 'YIC online class', exam: '2027-02-22',
+      swim: [1, 2, 3], swimStart: '18:00', swimEnd: '19:00', swimTravel: 25,
+      cook: { 0: 'me', 1: 'him', 2: 'him', 3: 'him', 4: 'me', 5: 'him', 6: 'me' },
+      cycleLen: 28, periodLen: 5, waterGoal: 8, steps: 7500
+    },
+    voice: { on: true, lang: 'en-IN', rate: 0.9, hindi: false, words: true, counts: true, chime: true, vol: 0.9, name: '' },
+    notify: { on: false, lead: 5, mode: 'all' },
+    over: {}, custom: [], days: {}, log: {}, sess: [], cues: {}, music: {}, period: { logs: [], sym: {} },
+    body: [], books: [], mem: [], aw: {}, last: {}
+  };
+}
+function lsGet() { try { return window.localStorage.getItem(KEY); } catch (e) { return MEM; } }
+function lsSet(v) { try { window.localStorage.setItem(KEY, v); MEM = v; return true; } catch (e) { MEM = v; return false; } }
+function merge(base, inc) {
+  if (!inc || typeof inc !== 'object') return base;
+  Object.keys(base).forEach(function (k) {
+    if (inc[k] === undefined || inc[k] === null) return;
+    if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+      if (typeof inc[k] !== 'object' || Array.isArray(inc[k])) return;
+      var keys = Object.keys(base[k]);
+      if (['over', 'days', 'log', 'cues', 'music', 'aw', 'last'].indexOf(k) >= 0) { base[k] = inc[k]; return; }
+      keys.forEach(function (q) { if (inc[k][q] !== undefined && inc[k][q] !== null) base[k][q] = inc[k][q]; });
+      if (k === 'period') { base[k].logs = inc[k].logs || []; base[k].sym = inc[k].sym || {}; }
+    } else if (Array.isArray(base[k])) { if (Array.isArray(inc[k])) base[k] = inc[k]; }
+    else if (typeof inc[k] === typeof base[k]) base[k] = inc[k];
+  });
+  return base;
+}
+function loadState() { var raw = lsGet(), st = defaults(); if (raw) { try { merge(st, JSON.parse(raw)); } catch (e) {} } S = st; return S; }
+var saveTimer = null;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 200); }
+function saveNow() { clearTimeout(saveTimer); var ok = lsSet(JSON.stringify(S)); var el = $('#save-ind'); if (el) { el.className = 'save' + (ok ? '' : ' warn'); el.lastChild.nodeValue = ok ? 'Saved' : 'Not saved'; } return ok; }
+function exportJSON() { return JSON.stringify({ app: 'lipi-rhythm', exported: new Date(nowTs()).toISOString(), data: S }, null, 1); }
+function importJSON(text) {
+  var o; try { o = JSON.parse(text); } catch (e) { return { ok: false, msg: 'That is not valid JSON.' }; }
+  var d = o && o.app === 'lipi-rhythm' ? o.data : null;
+  if (!d || typeof d !== 'object' || !d.set) return { ok: false, msg: 'This file is not a backup from this app.' };
+  S = merge(defaults(), d); S.setupDone = true; saveNow(); return { ok: true, msg: 'Backup restored.' };
+}
+function dayRec(k) { k = k || todayKey(); if (!S.days[k]) S.days[k] = {}; return S.days[k]; }
+function logRec(k) { if (!S.log[k]) S.log[k] = {}; return S.log[k]; }
+
+/* ----- cycle engine ----- */
+function periodStarts() { return S.period.logs.map(function (l) { return l.s; }).sort(); }
+function cycleStats() {
+  var st = periodStarts(), gaps = [], plens = [];
+  for (var i = 1; i < st.length; i++) { var g = diffDays(st[i], st[i - 1]); if (g >= 18 && g <= 60) gaps.push(g); }
+  S.period.logs.forEach(function (l) { if (l.e) { var p = diffDays(l.e, l.s) + 1; if (p >= 2 && p <= 10) plens.push(p); } });
+  gaps = gaps.slice(-6);
+  return { len: gaps.length ? Math.round(avg(gaps)) : S.set.cycleLen, plen: plens.length ? Math.round(avg(plens.slice(-6))) : S.set.periodLen, learned: gaps.length };
+}
+function cycleInfo(k) {
+  var st = periodStarts().filter(function (s) { return s <= k; });
+  if (!st.length) return { phase: 'unknown', day: 0, known: false };
+  var cs = cycleStats(), L = cs.len, P = cs.plen, last = st[st.length - 1], log = null, i;
+  for (i = 0; i < S.period.logs.length; i++) if (S.period.logs[i].s === last) log = S.period.logs[i];
+  var day = diffDays(k, last) + 1, predicted = false, today = todayKey();
+  if (day > L && k > today) { var n = Math.floor((day - 1) / L); last = addDays(last, n * L); day = diffDays(k, last) + 1; predicted = true; log = null; }
+  var ongoing = log ? (log.e ? k <= log.e : day <= Math.max(P + 2, 7)) : (day <= P);
+  var phase, ov = L - 14;
+  if (ongoing && day <= 12) phase = 'menstrual';
+  else if (day < ov - 1) phase = 'follicular';
+  else if (day <= ov + 1) phase = 'ovulatory';
+  else phase = 'luteal';
+  return { phase: phase, day: day, len: L, plen: P, pms: phase === 'luteal' && (L - day) <= 4, late: day > L && !predicted, next: addDays(last, L), known: true, predicted: predicted, ov: ov, learned: cs.learned };
+}
+var PHASE = {
+  menstrual: { n: 'Menstrual', c: '#C8506B', tip: 'Rest-forward: gentle yoga, walks, iron-rich warm food. Swimming only if you feel up to it.' },
+  follicular: { n: 'Follicular', c: '#2FA39A', tip: 'Energy rising: good time for strength, core progressions and learning new moves.' },
+  ovulatory: { n: 'Ovulatory', c: '#E3A33B', tip: 'Peak energy: dance cardio, harder swims and core work. Warm up well: joints are a bit looser.' },
+  luteal: { n: 'Luteal', c: '#7C6BC4', tip: 'Steady and kind: moderate strength, yin, walks. Magnesium foods, earlier bedtime.' },
+  unknown: { n: 'Not tracked yet', c: '#8A8A96', tip: 'Log the first day of your last period in Wellness to personalise the plan.' }
+};
+
+/* ----- day context and plan ----- */
+function isClassDay(k) { var d = fromKey(k); return S.set.cls.indexOf(d.getDay()) >= 0 && diffDays(S.set.exam, k) >= -7; }
+function ctxFor(k) {
+  var d = fromKey(k), dow = d.getDay(), D = S.days[k] || {}, cyc = cycleInfo(k);
+  var period = cyc.phase === 'menstrual', planned = S.set.swim.indexOf(dow) >= 0;
+  var swimToday = D.swim != null ? D.swim : (planned && !period);
+  return {
+    k: k, dow: dow, weekend: dow === 0 || dow === 6, wfo: D.wfo != null ? D.wfo : S.set.wfo.indexOf(dow) >= 0,
+    cls: D.cls != null ? D.cls : isClassDay(k), swim: swimToday, swimExcused: planned && !swimToday && period && D.swim == null,
+    period: period, cyc: cyc, ph: cyc.phase, pms: cyc.pms, low: !!D.low, cookBy: S.set.cook[dow], exam: diffDays(S.set.exam, k),
+    nextCls: isClassDay(addDays(k, 1)), nextWeekend: (dow === 5 || dow === 6)
+  };
+}
+function sleepPlan(k) {
+  var c = ctxFor(addDays(k, 1)), nd = fromKey(addDays(k, 1)).getDay(), wk;
+  var nextWeekend = (nd === 0 || nd === 6);
+  wk = c.cls ? 270 : (nextWeekend ? toMin(S.set.wakeWeekend) : toMin(S.set.wake));
+  var ideal = wk + 1440 - S.set.sleepGoal * 60, bed = clamp(ideal, 21 * 60, 23 * 60 + 15);
+  if (wk === 270) bed = clamp(ideal, 21 * 60, 22 * 60);
+  return { wake: wk, ideal: ideal % 1440, bed: bed % 1440, bedAbs: bed, shortBy: Math.max(0, Math.round(bed - ideal)), hours: (wk + 1440 - bed) / 60, nextCls: c.cls };
+}
+function sessMinsOf(id) { var s = SESSBY[id]; return s ? s.mins : 0; }
+function moveSession(c) {
+  if (c.low) return 'wake_flow';
+  if (c.period) return 'period_yoga';
+  var base = { 0: 'flow_gentle', 1: 'core_a', 2: 'surya6', 3: 'core_a', 4: 'wake_flow', 5: 'wake_flow', 6: 'core_b' }[c.dow];
+  var high = c.ph === 'follicular' || c.ph === 'ovulatory';
+  if (c.pms) { if (base === 'core_b') return 'core_a'; if (base === 'surya6') return 'flow_gentle'; }
+  if (high) { if (base === 'core_a') return 'core_b'; if (base === 'surya6') return 'belly_burn'; }
+  return base;
+}
+function awareFor(k, kind) {
+  var pool = AWARE.filter(function (a) { return a.when === kind; });
+  return pool[(dayOfYear(k) * 3 + (kind === 'commute' ? 0 : kind === 'anytime' ? 1 : 2)) % pool.length];
+}
+function baseBlocks(c) {
+  var s = S.set, out = [], os = toMin(s.officeStart), oe = toMin(s.officeEnd), com = s.commute, k = c.k;
+  var wake = c.cls ? toMin(s.clsStart) - 30 : (c.weekend ? toMin(s.wakeWeekend) : toMin(s.wake));
+  function add(id, t, cat, st, dur, o) {
+    o = o || {};
+    out.push({ id: id, t: t, c: cat, s: Math.round(st), d: dur, sess: o.sess || null, note: o.note || '', ess: o.ess !== false, opt: o.ess === false, work: !!o.work, tag: o.tag || '', excused: !!o.excused, travel: !!o.travel });
+  }
+  var mv = moveSession(c), mvm = sessMinsOf(mv);
+  var aw = awareFor(k, 'anytime'), awc = awareFor(k, 'commute');
+  add('wake', 'Wake up, water, tongue scrape', 'nourish', wake, 10, { note: 'Warm water (lemon or jeera). Two minutes of daylight. ' + (c.cls ? 'Light bite: banana or soaked almonds.' : '') });
+  if (c.cls) {
+    var cs = toMin(s.clsStart), ce = toMin(s.clsEnd);
+    add('am_breath', 'Settle with coherent breathing', 'mind', wake + 10, 5, { sess: 'coherent' });
+    add('class', s.clsName, 'grow', cs, ce - cs, { tag: 'class', note: 'Sit tall, notes ready. Water within reach.' });
+    add('post_class', 'Stretch and hydrate', 'move', ce, 10, { sess: 'wake_flow', ess: false });
+    add('breakfast', 'Protein breakfast' + (c.cookBy === 'me' ? '' : ' (husband helps)'), 'nourish', ce + 10, 20, { note: 'Overnight oats, chilla or paneer toast. Prep it the night before.' });
+  } else {
+    add('am_breath', 'Pranayama', 'mind', wake + 10, 10, { sess: c.period ? 'nadi' : (mv.indexOf('core') === 0 ? 'belly' : 'nadi') });
+    add('am_move', 'Morning ' + (c.period ? 'gentle yoga' : (mv.indexOf('core') === 0 ? 'core strength' : 'yoga')), 'move', wake + 20, Math.max(15, mvm), { sess: mv });
+    var gr = wake + 20 + Math.max(15, mvm) + 3;
+    add('getready', 'Shower and get ready', 'rest', gr, 15, { ess: false, note: 'Hair care days: gentle shampoo, conditioner on the lengths.' });
+    add('breakfast', 'Protein breakfast', 'nourish', gr + 15, 20, { note: 'Aim for about 20 g protein: chilla, sprouts, paneer, curd or oats with nuts.' });
+  }
+  var leave = os - com;
+  if (!c.weekend) {
+    if (c.wfo) {
+      add('commute_am', 'Mindful commute: ' + awc.title, 'mind', leave, com, { note: awc.how, tag: 'aware' });
+      add('work', 'Office', 'work', os, oe - os, { work: true });
+    } else {
+      add('wfh_walk', 'Fresh-air walk (your "commute")', 'move', os - 25, 15, { ess: false, note: 'Walk around the block before work: sunlight and a clear start.' });
+      add('work', 'Work from home', 'work', os, oe - os, { work: true });
+    }
+    add('desk1', 'Desk reset', 'move', 10 * 60 + 30, 5, { sess: 'desk_reset', ess: false });
+    add('lunch', 'Mindful lunch and 10-min walk', 'nourish', 12 * 60 + 30, 35, { note: 'Plate: half veg, quarter dal or paneer, quarter roti or rice. Chew slowly.' });
+    add('aware_mid', 'Awareness moment: ' + aw.title, 'mind', 13 * 60 + 20, 5, { ess: false, note: aw.how, tag: 'aware' });
+    add('desk2', 'Box breathing at your desk', 'mind', 15 * 60, 5, { sess: 'box', ess: false });
+    if (c.cls && !c.wfo) add('nap', 'Short Yoga Nidra rest (optional)', 'rest', 13 * 60 + 5, 12, { sess: 'nidra10', ess: false, note: 'If you slept under 7.5 hours.' });
+    var home = c.wfo ? oe + com : oe;
+    if (c.wfo) add('commute_pm', 'Mindful commute home: active listening', 'mind', oe, com, { ess: false, note: 'Listen to the sounds around you for two minutes without labelling them as good or bad. Notice how people carry their bags, shoes, expressions.', tag: 'aware' });
+    var sl = toMin(s.swimStart), se = toMin(s.swimEnd), tr = s.swimTravel;
+    if (c.swim) {
+      add('snack', 'Pre-swim snack', 'nourish', Math.max(home + 5, sl - tr - 40), 15, { note: 'Banana with peanut butter, or a sattu drink. Keep it light.' });
+      add('swim_go', 'Travel to the pool', 'travel', sl - tr, tr, { work: true, travel: true });
+      add('swim', 'Swimming class', 'move', sl, se - sl, { note: 'Warm up in the water, breathe out under water for longer than you breathe in. Core on during kicks.' });
+      add('swim_back', 'Travel home: cool-down breathing', 'travel', se, tr, { work: true, travel: true });
+    } else if (c.swimExcused) {
+      add('swim', 'Swimming class (skipped for period)', 'move', sl, se - sl, { ess: false, excused: true, tag: 'period', note: 'Skip today. If you feel fine and want to go, press "I will swim anyway" in Plan.' });
+      add('swim_alt', 'Gentle yoga instead', 'move', sl, 20, { sess: 'period_yoga', ess: false, note: 'Restorative, no inversions or strong core work.' });
+    } else {
+      var ev = c.cls ? 'Easy evening walk' : (c.period ? 'Gentle dance or walk' : 'Dance or brisk walk');
+      add('evening_move', ev, 'move', c.cls ? 17 * 60 + 45 : 18 * 60, c.cls ? 20 : 25, { sess: c.cls ? null : (c.period ? 'dance_gentle' : 'dance_party'), ess: true, note: 'Put your music on. Dancing counts as cardio.' });
+    }
+  } else {
+    var wk6 = c.dow === 6;
+    add('wk_breakfast', 'Slow breakfast', 'nourish', wake + 20 + Math.max(15, mvm) + 25, 30, { note: 'Cook together or take turns.' });
+    if (c.dow === 0) add('weigh', 'Weekly check: weight and waist', 'rest', wake + 20 + Math.max(15, mvm) + 5, 5, { note: 'Same time, same clothes, before breakfast.' });
+    var st = toMin(s.wakeWeekend) + 150, sm = (c.exam <= 30 ? 120 : 90) - (wk6 ? 0 : 30);
+    add('study_long', 'YIC study block', 'grow', st, sm, { note: c.exam > 0 && c.exam <= 90 ? 'Exam in ' + c.exam + ' days. Use recall: close the book, write what you remember.' : 'Notes, recall and teach-back.' });
+    add('hair', 'Hair care: warm oil scalp massage', 'rest', st + sm + 10, 25, { ess: false, note: 'Warm coconut or bhringraj oil, fingertip massage 5 min, leave 30 min, wash gently.' });
+    if (wk6) add('dance_wk', c.period ? 'Gentle dance' : 'Dance session', 'move', 17 * 60, 30, { sess: c.period ? 'dance_gentle' : 'dance_party', note: 'Make a playlist you love.' });
+    else add('prep', 'Meal prep and groceries', 'nourish', 11 * 60 + 30, 45, { note: 'Soak dal, sprout moong, chop veg, plan the week with your husband.' });
+    add('lunch', 'Lunch', 'nourish', 13 * 60, 45, {});
+    add('wk_walk', 'Nature walk or swim', 'move', 16 * 60, 40, { ess: false, note: 'Outdoors if possible. Notice the sky, trees, sounds.' });
+    add('aware_mid', 'Awareness moment: ' + aw.title, 'mind', 11 * 60, 5, { ess: false, note: aw.how, tag: 'aware' });
+    if (c.dow === 0) add('review', 'Weekly review: plan the week', 'grow', 19 * 60, 20, { note: 'Check WFO days, class days, swim days. Pick one small improvement.' });
+  }
+  /* evening chain */
+  var dinnerT = c.weekend ? 19 * 60 + 30 : (c.nextCls ? 19 * 60 + 30 : 20 * 60), short = c.nextCls;
+  var who = c.cookBy, cookAt = dinnerT - 55;
+  if (who === 'me' || who === 'both') add('cook', who === 'both' ? 'Cook dinner together' : 'Cook dinner', 'nourish', cookAt, 45, { note: 'Light satvik dinner: khichdi, dal-sabzi, paneer or tofu bhurji with 1-2 rotis, soup.' });
+  add('dinner', 'Mindful dinner' + (who === 'him' ? ' (husband cooks)' : ''), 'nourish', dinnerT, 30, { note: 'Finish eating at least 2 hours before sleep. Phone away.' });
+  var t = dinnerT + 35, rd = short ? 15 : 25, stdy = short ? 10 : (c.exam >= 0 && c.exam <= 30 ? 30 : 15);
+  if (!c.weekend || c.dow === 0 || true) {
+    add('read', 'Read: yoga anatomy or philosophy', 'grow', t, rd, { tag: 'read', note: 'Open your current book. One page is a win on a tired day.' }); t += rd;
+    add('study', 'YIC revision: active recall', 'grow', t, stdy, { note: 'Close the notes. Write 5 key points from memory, then check.' }); t += stdy;
+  }
+  add('checkin', 'Evening check-in: 3 wins, gratitude, tomorrow', 'mind', t, 10, { tag: 'checkin', note: 'Write 3 wins, 1 thing you are grateful for, and the top task for tomorrow.' }); t += 10;
+  if (c.dow === 3 && !c.weekend) add('hair_wed', 'Hair: oil scalp massage (wash tomorrow)', 'rest', t, 10, { ess: false }), t += 10;
+  var sp = sleepPlan(k), wind = short ? 15 : 20;
+  add('teeth', 'Brush and floss teeth (evening)', 'rest', t, 5, { note: 'No food or drink except water after this.' }); t += 5;
+  add('winddown', short ? 'Short Yoga Nidra wind-down' : 'Yoga Nidra or 4-7-8 wind-down', 'rest', t, wind, { sess: short ? 'nidra10' : (c.pms || c.period ? 'nidra20' : 'b478'), note: 'Dim lights. Phone on charge outside reach.' }); t += wind;
+  var bed = Math.max(sp.bedAbs, t + 5);
+  add('sleep', 'Lights out', 'rest', bed, Math.max(60, Math.min(480, Math.round(sp.wake + 1440 - bed))), { tag: 'sleep', note: 'Target ' + S.set.sleepGoal + ' hours.' });
+  return out;
+}
+function dateScope(k) { return k; }
+function planFor(k) {
+  var c = ctxFor(k), blocks = baseBlocks(c), D = S.days[k] || {};
+  blocks.forEach(function (b) {
+    var o = S.over[b.id]; if (o) { if (o.off) b.off = true; if (o.s != null) b.s = o.s; if (o.d) b.d = o.d; }
+  });
+  S.custom.forEach(function (cb) { if (cb.days.indexOf(c.dow) >= 0) blocks.push({ id: cb.id, t: cb.t, c: cb.c, s: cb.s, d: cb.d, sess: cb.sess || null, note: cb.note || '', ess: !cb.opt, opt: !!cb.opt, work: false, tag: 'custom', custom: true }); });
+  var hidden = blocks.filter(function (b) { return b.off; });
+  blocks = blocks.filter(function (b) { return !b.off; });
+  blocks.forEach(function (b) { if (c.low && b.ess && ['wake', 'breakfast', 'lunch', 'dinner', 'teeth', 'sleep', 'winddown', 'class', 'swim', 'swim_go', 'swim_back', 'checkin', 'am_breath'].indexOf(b.id) < 0 && !b.work) { b.ess = false; b.opt = true; b.lowCut = true; } });
+  blocks.sort(function (a, b) { return a.s - b.s; });
+  return { c: c, blocks: blocks, hidden: hidden };
+}
+/* ----- status and rings ----- */
+function statusOf(k, id) { var l = S.log[k]; return l && l[id] ? l[id] : null; }
+function blockState(k, b, nowM, isToday) {
+  var l = statusOf(k, b.id);
+  if (l) return l.st;
+  if (b.excused) return 'excused';
+  if (b.work) return 'band';
+  if (isToday && nowM >= b.s && nowM < b.s + b.d) return 'now';
+  if (isToday && nowM >= b.s + b.d) return 'late';
+  if (!isToday && k < todayKey()) return 'late';
+  return 'todo';
+}
+var CATS = { move: { n: 'Move', c: '#E2674D' }, mind: { n: 'Mind', c: '#5B6BD6' }, nourish: { n: 'Nourish', c: '#E3A33B' }, rest: { n: 'Rest and care', c: '#2FA39A' }, grow: { n: 'Learn', c: '#8E5BC7' }, work: { n: 'Work', c: '#9A98A6' }, travel: { n: 'Travel', c: '#B9B7C4' } };
+function ringsFor(k) {
+  var p = planFor(k), now = nowMin(), isT = k === todayKey(), cats = {}, ess = 0, essDone = 0, parts = { morning: [0, 0], afternoon: [0, 0], evening: [0, 0], night: [0, 0] };
+  p.blocks.forEach(function (b) {
+    if (b.work || b.excused) return;
+    var l = statusOf(k, b.id), done = l && (l.st === 'done' || l.st === 'part'), frac = l ? (l.st === 'done' ? 1 : (l.st === 'part' ? clamp((l.mins || b.d / 2) / b.d, 0.2, 0.95) : 0)) : 0;
+    var cat = cats[b.c] || (cats[b.c] = { plan: 0, done: 0 });
+    if (b.ess) { cat.plan += b.d; cat.done += b.d * frac; ess++; essDone += frac; var pt = b.s < 12 * 60 ? 'morning' : b.s < 17 * 60 ? 'afternoon' : b.s < 21 * 60 ? 'evening' : 'night'; parts[pt][0]++; parts[pt][1] += frac; }
+    else if (done) { cat.bonus = (cat.bonus || 0) + b.d * frac; }
+  });
+  return { cats: cats, ess: ess, essDone: essDone, pct: ess ? essDone / ess : 0, parts: parts, plan: p };
+}
+function catPct(r, cat) { var c = r.cats[cat]; if (!c || !c.plan) return null; return clamp((c.done + (c.bonus || 0) * 0.5) / c.plan, 0, 1); }
+function setStatus(k, id, st, mins) {
+  var l = logRec(k);
+  if (st === null) delete l[id]; else l[id] = { st: st, t: nowTs(), mins: mins || 0 };
+  save();
+}
+function dayCompletion(k) { return ringsFor(k).pct; }
+function streak() {
+  var n = 0, k = todayKey();
+  if (dayCompletion(k) < 0.6) k = addDays(k, -1);
+  while (n < 400 && S.log[k] && dayCompletion(k) >= 0.6) { n++; k = addDays(k, -1); }
+  return n;
+}
+/* ----- body targets ----- */
+function targets() {
+  var s = S.set, h = s.ht / 100, bmi = s.wt / (h * h), bmr = 10 * s.wt + 6.25 * s.ht - 5 * s.age - 161, tdee = bmr * 1.45;
+  var kcal = Math.max(1400, Math.round(tdee * 0.85 / 10) * 10);
+  return { bmi: bmi, bmr: Math.round(bmr), tdee: Math.round(tdee), kcal: kcal, pLo: Math.round(s.wt * 1.2), pHi: Math.round(s.wt * 1.6), water: Math.round(s.wt * 35 / 100) * 100, waist: Math.round(s.ht * 0.5 * 10) / 10, steps: s.steps };
+}
+function lastBody() { return S.body.length ? S.body[S.body.length - 1] : null; }
+
+/* --- 30_audio --- */
+/* ===== Audio: voice, chime, music, wake lock, notifications, ICS, PWA ===== */
+var SPEECH = { voices: [] };
+function canSpeak() { try { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; } catch (e) { return false; } }
+function loadVoices() { try { SPEECH.voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || []; } catch (e) { SPEECH.voices = []; } return SPEECH.voices; }
+function pickVoice(lang) {
+  var v = SPEECH.voices.length ? SPEECH.voices : loadVoices(), i;
+  if (S.voice.name) for (i = 0; i < v.length; i++) if (v[i].name === S.voice.name && (v[i].lang || '').toLowerCase().slice(0, 2) === lang.toLowerCase().slice(0, 2)) return v[i];
+  for (i = 0; i < v.length; i++) if ((v[i].lang || '').toLowerCase().replace('_', '-') === lang.toLowerCase()) return v[i];
+  for (i = 0; i < v.length; i++) if ((v[i].lang || '').toLowerCase().slice(0, 2) === lang.toLowerCase().slice(0, 2)) return v[i];
+  return null;
+}
+function speak(text, o) {
+  o = o || {};
+  if (!S.voice.on || !text || !canSpeak()) return false;
+  try {
+    if (o.interrupt !== false) window.speechSynthesis.cancel();
+    var u = new window.SpeechSynthesisUtterance(text), lang = o.lang || S.voice.lang;
+    u.lang = lang; u.rate = clamp(S.voice.rate * (o.rate || 1), 0.5, 1.6); u.volume = S.voice.vol;
+    var v = pickVoice(lang); if (v) u.voice = v;
+    u.onstart = function () { duck(true); }; u.onend = u.onerror = function () { duck(false); };
+    window.speechSynthesis.speak(u); return true;
+  } catch (e) { return false; }
+}
+function stopSpeech() { try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {} duck(false); }
+var BR_EN = { i: 'In', h: 'Hold', o: 'Out', h2: 'Hold' }, BR_HI = { i: 'सांस अंदर', h: 'रुकिए', o: 'सांस बाहर', h2: 'रुकिए' };
+function breathWord(ph) { return S.voice.hindi ? BR_HI[ph] : BR_EN[ph]; }
+/* chime (singing bowl) */
+var AC = null;
+function actx() {
+  if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { AC = new C(); } catch (e) { AC = null; } } }
+  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+  return AC;
+}
+function chime(kind) {
+  if (!S.voice.chime) return false;
+  var c = actx(); if (!c) return false;
+  try {
+    var base = kind === 'end' ? 196 : kind === 'soft' ? 523.25 : 329.63, t = c.currentTime, dur = kind === 'end' ? 6 : kind === 'soft' ? 1.6 : 3, master = c.createGain();
+    master.gain.value = 0.22 * S.voice.vol; master.connect(c.destination);
+    [[1, 1], [2.76, 0.45], [5.4, 0.2]].forEach(function (p) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = base * p[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[1], t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur / p[0] * 1.4 + 0.3);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.5);
+    });
+    return true;
+  } catch (e) { return false; }
+}
+function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+/* wake lock */
+var WL = null;
+function wakeOn() { try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (l) { WL = l; }, function () {}); } catch (e) {} }
+function wakeOff() { try { if (WL && WL.release) WL.release(); } catch (e) {} WL = null; }
+/* music: IndexedDB for files, <audio> for playback */
+var MUSICMEM = {}, BGM = { el: null, url: null, id: null, vol: 0.6, ducked: false };
+function idbOpen() {
+  return new Promise(function (res, rej) {
+    try {
+      if (typeof indexedDB === 'undefined' || !indexedDB) return rej(new Error('no idb'));
+      var r = indexedDB.open('lipi-rhythm', 1);
+      r.onupgradeneeded = function () { try { r.result.createObjectStore('music'); } catch (e) {} };
+      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+    } catch (e) { rej(e); }
+  });
+}
+function musicPut(id, blob) { MUSICMEM[id] = blob; return idbOpen().then(function (db) { return new Promise(function (res, rej) { var tx = db.transaction('music', 'readwrite'); tx.objectStore('music').put(blob, id); tx.oncomplete = function () { res(true); }; tx.onerror = function () { rej(tx.error); }; }); }).catch(function () { return false; }); }
+function musicGet(id) { if (MUSICMEM[id]) return Promise.resolve(MUSICMEM[id]); return idbOpen().then(function (db) { return new Promise(function (res) { var q = db.transaction('music', 'readonly').objectStore('music').get(id); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
+function musicDel(id) { delete MUSICMEM[id]; return idbOpen().then(function (db) { return new Promise(function (res) { var tx = db.transaction('music', 'readwrite'); tx.objectStore('music').delete(id); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; }); }).catch(function () { return false; }); }
+function isDirectAudio(u) { return /\.(mp3|m4a|aac|ogg|oga|wav|flac|opus|webm|mp4)(\?|#|$)/i.test(u || ''); }
+function isExternalMusic(u) { return /(youtube\.com|youtu\.be|spotify\.com|music\.apple|jiosaavn|gaana|wynk|soundcloud|open\.spotify)/i.test(u || ''); }
+function bgmEl() { if (!BGM.el) { try { BGM.el = new window.Audio(); BGM.el.preload = 'auto'; } catch (e) { BGM.el = null; } } return BGM.el; }
+function duck(on) { var el = BGM.el; if (!el || !BGM.id) return; try { el.volume = clamp(BGM.vol * (on ? 0.35 : 1), 0, 1); } catch (e) {} }
+function bgmStart(id) {
+  var m = S.music[id]; if (!m) return Promise.resolve({ ok: false, why: 'none' });
+  var el = bgmEl(); if (!el) return Promise.resolve({ ok: false, why: 'unsupported' });
+  BGM.vol = m.vol == null ? 0.6 : m.vol; BGM.id = id;
+  function go(src) {
+    try { if (BGM.url) { URL.revokeObjectURL(BGM.url); BGM.url = null; } } catch (e) {}
+    if (m.type === 'file') BGM.url = src;
+    el.src = src; el.loop = m.loop !== false; el.volume = BGM.vol;
+    var p; try { p = el.play(); } catch (e) { return { ok: false, why: 'blocked' }; }
+    return Promise.resolve(p).then(function () { return { ok: true }; }, function () { return { ok: false, why: 'blocked' }; });
+  }
+  if (m.type === 'file') return musicGet(id).then(function (b) { if (!b) return { ok: false, why: 'missing' }; return go(URL.createObjectURL(b)); });
+  if (m.url && isExternalMusic(m.url) && !isDirectAudio(m.url)) return Promise.resolve({ ok: false, why: 'external', url: m.url });
+  if (m.url) return Promise.resolve(go(m.url));
+  return Promise.resolve({ ok: false, why: 'none' });
+}
+function bgmStop() { var el = BGM.el; if (el) { try { el.pause(); } catch (e) {} } BGM.id = null; }
+function bgmPause() { if (BGM.el) try { BGM.el.pause(); } catch (e) {} }
+function bgmResume() { if (BGM.el && BGM.id) try { BGM.el.play(); } catch (e) {} }
+function bgmSetVol(v) { BGM.vol = v; if (BGM.el) try { BGM.el.volume = v; } catch (e) {} }
+/* in-app toast */
+var toastTimer = null;
+function toast(msg) { var el = $('#toast'); if (!el) return; el.textContent = msg; el.className = 'show'; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.className = ''; }, 3600); }
+/* notifications */
+var NT = [], NOTELOG = [];
+function notifyState() { try { if (!('Notification' in window)) return 'unsupported'; return window.Notification.permission; } catch (e) { return 'unsupported'; } }
+function askNotify() {
+  return new Promise(function (res) {
+    if (notifyState() === 'unsupported') { S.notify.on = true; save(); return res('unsupported'); }
+    try {
+      var r = window.Notification.requestPermission(function (p) { res(p); });
+      if (r && r.then) r.then(res);
+    } catch (e) { res('denied'); }
+  }).then(function (p) { S.notify.on = true; save(); scheduleNotes(); return p; });
+}
+function fireNote(title, body, id) {
+  NOTELOG.push({ t: nowTs(), title: title, body: body, id: id });
+  toast(title + ': ' + body); chime('soft'); buzz([120, 60, 120]);
+  try { if (notifyState() === 'granted') new window.Notification(title, { body: body, tag: id, silent: false }); } catch (e) {}
+}
+function dayStartMs(k) { var d = fromKey(k); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function notableBlocks(k) {
+  var p = planFor(k), mode = S.notify.mode;
+  return p.blocks.filter(function (b) {
+    if (b.excused) return false;
+    if (b.work && !(b.travel)) return false;
+    if (mode === 'sessions') return !!b.sess || b.id === 'swim_go' || b.id === 'class';
+    return b.ess || !!b.sess || b.tag === 'aware';
+  });
+}
+function scheduleNotes() {
+  NT.forEach(clearTimeout); NT = [];
+  if (!S.notify.on) return 0;
+  var n = 0, today = todayKey(), lead = S.notify.lead || 0;
+  [today, addDays(today, 1)].forEach(function (k) {
+    notableBlocks(k).forEach(function (b) {
+      if (statusOf(k, b.id)) return;
+      var at = dayStartMs(k) + (b.s - lead) * 60000, delay = at - nowTs();
+      if (delay < 0 || delay > 40 * 3600e3) return;
+      NT.push(setTimeout(function () { if (!statusOf(k, b.id)) fireNote(lead ? 'In ' + lead + ' min' : 'Now', b.t, k + b.id); }, delay)); n++;
+    });
+  });
+  return n;
+}
+/* ICS export */
+function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFold(l) { var o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = ' ' + l.slice(74); } o.push(l); return o.join('\r\n'); }
+function icsStamp(k, m) { var d = fromKey(k); d.setHours(0, 0, 0, 0); d = new Date(d.getTime() + m * 60000); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00'; }
+function buildICS(days, lead) {
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lipi Daily Rhythm//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Lipi Daily Rhythm'], k = todayKey(), i, st = new Date(nowTs()).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  for (i = 0; i < days; i++) {
+    var d = addDays(k, i);
+    planFor(d).blocks.forEach(function (b) {
+      if (b.excused || (b.work && !b.travel) || b.id === 'sleep') return;
+      if (!(b.ess || b.sess || b.tag === 'aware')) return;
+      L.push('BEGIN:VEVENT', 'UID:' + d + '-' + b.id + '@lipi-rhythm', 'DTSTAMP:' + st, 'DTSTART:' + icsStamp(d, b.s), 'DTEND:' + icsStamp(d, b.s + b.d), icsFold('SUMMARY:' + icsEsc(b.t)));
+      if (b.note) L.push(icsFold('DESCRIPTION:' + icsEsc(b.note)));
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(b.t), 'TRIGGER:-PT' + (lead || 5) + 'M', 'END:VALARM', 'END:VEVENT');
+    });
+  }
+  L.push('END:VCALENDAR'); return L.join('\r\n') + '\r\n';
+}
+/* PWA install */
+var DEFERRED = null;
+function makeIcon(size) {
+  try {
+    var c = document.createElement('canvas'); c.width = c.height = size; var g = c.getContext('2d'); if (!g) return null;
+    var gr = g.createLinearGradient(0, 0, size, size); gr.addColorStop(0, '#2FA39A'); gr.addColorStop(1, '#5B6BD6');
+    g.fillStyle = gr; g.fillRect(0, 0, size, size);
+    g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = size * 0.07; g.lineCap = 'round';
+    g.beginPath(); g.arc(size / 2, size / 2, size * 0.28, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(size / 2, size / 2, size * 0.17, -Math.PI / 2, Math.PI * 0.9); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(size / 2, size / 2, size * 0.05, 0, Math.PI * 2); g.fill();
+    return c.toDataURL('image/png');
+  } catch (e) { return null; }
+}
+function setupPWA() {
+  try {
+    var i192 = makeIcon(192), i512 = makeIcon(512), head = document.head;
+    var m = { name: 'Lipi Daily Rhythm', short_name: 'Rhythm', description: 'Personal routine, yoga and wellness planner', display: 'standalone', orientation: 'portrait', background_color: '#F6F4F0', theme_color: '#2FA39A', start_url: location.href.split('#')[0], icons: [] };
+    if (i192) m.icons.push({ src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' });
+    if (i512) m.icons.push({ src: i512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+    var l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })); head.appendChild(l);
+    if (i192) { var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = i192; head.appendChild(a); var f = document.createElement('link'); f.rel = 'icon'; f.href = i192; head.appendChild(f); }
+  } catch (e) {}
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DEFERRED = e; var b = $('#install-btn'); if (b) b.hidden = false; });
+  window.addEventListener('appinstalled', function () { DEFERRED = null; toast('Installed. Open it from your home screen or app list.'); });
+}
+function installApp() {
+  if (!DEFERRED) return Promise.resolve(false);
+  DEFERRED.prompt();
+  return Promise.resolve(DEFERRED.userChoice).then(function () { DEFERRED = null; return true; }, function () { return false; });
+}
+function isStandalone() { try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; } }
+
+/* --- 40_player --- */
+/* ===== Guided session player and breath pacer ===== */
+var P = null, PT = null, PLAST = 0;
+function stepsTotal(steps) { return steps.reduce(function (a, s) { return a + s.sec; }, 0); }
+function speechLead(text) { if (!S.voice.on || !canSpeak()) return 2; return Math.min(14, Math.ceil(String(text || '').split(/\s+/).length / (2.4 * S.voice.rate)) + 1); }
+function playerStart(id, o) {
+  o = o || {};
+  var sess = SESSBY[id]; if (!sess) return false;
+  var steps = stepsOf(id);
+  P = { id: id, steps: steps, i: 0, st: 0, tot: 0, total: stepsTotal(steps), paused: false, fired: {}, ph: null, lead: 0, k: o.k || todayKey(), blockId: o.blockId || null, music: o.music !== false && !!S.music[id], done: false, confirm: false, bgm: '', bgmUrl: '', sid: sess.id };
+  wakeOn(); actx(); buzz(30);
+  if (P.music) bgmStart(id).then(function (r) { if (P && !r.ok) { P.bgm = r.why; P.bgmUrl = r.url || ''; renderPlayer(); } });
+  startStep(0);
+  clearInterval(PT); PLAST = Date.now();
+  PT = setInterval(function () { var n = Date.now(), dt = Math.min(30, (n - PLAST) / 1000); PLAST = n; playerAdvance(dt); }, 200);
+  return true;
+}
+function startStep(i) {
+  var s = P.steps[i]; P.i = i; P.st = 0; P.fired = {}; P.ph = null;
+  P.lead = s.pace ? speechLead(s.say) : 0;
+  if (i > 0 && !s.rest) chime('soft');
+  speak(s.say, { interrupt: true });
+  renderPlayer();
+}
+function pacerAt(step, st) {
+  var p = step.pace, cl = p.i + p.h + p.o + p.h2, t = Math.max(0, st - P.lead), cyc = Math.floor(t / cl), x = t - cyc * cl, ph, frac, rem;
+  if (st < P.lead) return { ph: 'ready', frac: 0.35, cyc: 0, rem: Math.ceil(P.lead - st), t: t };
+  if (x < p.i) { ph = 'i'; frac = x / p.i; rem = p.i - x; }
+  else if (x < p.i + p.h) { ph = 'h'; frac = 1; rem = p.i + p.h - x; }
+  else if (x < p.i + p.h + p.o) { ph = 'o'; frac = 1 - (x - p.i - p.h) / p.o; rem = p.i + p.h + p.o - x; }
+  else { ph = 'h2'; frac = 0; rem = cl - x; }
+  return { ph: ph, frac: frac, cyc: cyc, rem: Math.ceil(rem), t: t, cl: cl };
+}
+function phaseLabel(step, pa) {
+  var p = step.pace, pair = p.lab ? p.lab[pa.cyc % p.lab.length] : null;
+  if (pa.ph === 'ready') return 'Get ready';
+  if (pa.ph === 'i') return pair ? pair[0] : 'Breathe in';
+  if (pa.ph === 'o') return pair ? pair[1] : 'Breathe out';
+  return 'Hold';
+}
+function playerAdvance(dt) {
+  var left = dt;
+  while (left > 1e-6 && P && !P.paused && !P.done) { var d = Math.min(left, 0.25); playerTick(d); left -= d; }
+  if (P && !P.done) updatePlayerLive();
+}
+function playerTick(d) {
+  var step = P.steps[P.i], prev = P.st; P.st += d; P.tot += d;
+  var i;
+  if (step.cues) for (i = 0; i < step.cues.length; i++) { var c = step.cues[i]; if (!P.fired['c' + i] && P.st >= c[0]) { P.fired['c' + i] = 1; speak(c[1], { interrupt: false }); } }
+  var plain = !step.quiet && !step.rest && !step.pace;
+  if (S.voice.counts && plain && step.sec >= 40 && !P.fired.half && P.st >= step.sec / 2) { P.fired.half = 1; speak('Halfway', { interrupt: false }); }
+  if (S.voice.counts && plain && step.sec >= 20 && !P.fired.cd && step.sec - P.st <= 3) { P.fired.cd = 1; speak('Three. Two. One.', { interrupt: false, rate: 1.05 }); }
+  if (step.pace && S.voice.words) {
+    var pa = pacerAt(step, P.st), key = pa.cyc + pa.ph;
+    if (pa.ph !== 'ready' && key !== P.ph) {
+      P.ph = key;
+      var plen = pa.ph === 'i' ? step.pace.i : pa.ph === 'o' ? step.pace.o : pa.ph === 'h' ? step.pace.h : step.pace.h2;
+      if (plen >= 1.4) { var lbl = step.pace.lab && (pa.ph === 'i' || pa.ph === 'o') ? phaseLabel(step, pa) : breathWord(pa.ph); speak(lbl, { interrupt: true, lang: (S.voice.hindi && !(step.pace.lab && (pa.ph === 'i' || pa.ph === 'o'))) ? 'hi-IN' : undefined, rate: 1.05 }); }
+    }
+  }
+  if (P.st >= step.sec) {
+    if (P.i + 1 < P.steps.length) startStep(P.i + 1); else playerFinish(true);
+  }
+}
+function logSession(full) {
+  var mins = Math.max(1, Math.round(P.tot / 60));
+  S.sess.push({ k: P.k, id: P.id, mins: mins, t: nowTs(), full: !!full });
+  var blk = P.blockId;
+  if (!blk) { var pl = planFor(P.k).blocks.filter(function (b) { return b.sess === P.id && !statusOf(P.k, b.id); })[0]; blk = pl && pl.id; }
+  if (blk) setStatus(P.k, blk, full ? 'done' : 'part', mins);
+  save(); scheduleNotes();
+}
+function playerFinish(full) {
+  if (!P || P.done) return;
+  clearInterval(PT); wakeOff(); bgmStop();
+  if (full || P.tot >= 60) logSession(full);
+  if (full) { P.done = true; P.feel = null; chime('end'); speak('Session complete. Well done.', { interrupt: true }); buzz([200, 100, 200]); renderPlayer(); }
+  else { stopSpeech(); P = null; renderPlayer(); render(); }
+  if (full) render();
+}
+function playerClose() { clearInterval(PT); stopSpeech(); bgmStop(); wakeOff(); P = null; renderPlayer(); render(); }
+function playerPause(on) {
+  if (!P || P.done) return; P.paused = on;
+  if (on) { stopSpeech(); bgmPause(); } else { bgmResume(); PLAST = Date.now(); }
+  renderPlayer();
+}
+function playerNext() { if (!P || P.done) return; if (P.i + 1 < P.steps.length) startStep(P.i + 1); else playerFinish(true); }
+function playerPrev() { if (!P || P.done) return; if (P.st > 3 || P.i === 0) startStep(P.i); else startStep(P.i - 1); }
+function renderPlayer() {
+  var host = $('#player'); if (!host) return;
+  if (!P) { host.innerHTML = ''; host.className = ''; document.body.classList.remove('lock'); return; }
+  document.body.classList.add('lock'); host.className = 'on';
+  var sess = SESSBY[P.id], step = P.steps[P.i], h;
+  if (P.done) {
+    h = '<div class="pl"><div class="pl-main center"><div class="pl-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></div><h2>Session complete</h2><p class="mut">' + esc(sess.t) + ' &middot; ' + Math.max(1, Math.round(P.tot / 60)) + ' min logged</p>' +
+      '<p class="lbl">How do you feel?</p><div class="chips ctr">' + ['Drained', 'Okay', 'Good', 'Great'].map(function (t, i) { return '<button type="button" class="chip' + (P.feel === i + 1 ? ' on' : '') + '" data-act="p-feel" data-v="' + (i + 1) + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="row ctr gap"><button type="button" class="btn pri" data-act="p-close">Done</button></div></div></div>';
+    host.innerHTML = h; return;
+  }
+  var next = P.steps[P.i + 1];
+  h = '<div class="pl"><div class="pl-top"><button type="button" class="btn ghost sm" data-act="p-stop">End</button><div class="pl-title"><b>' + esc(sess.t) + '</b><span>Step ' + (P.i + 1) + ' of ' + P.steps.length + '</span></div>' +
+    '<button type="button" class="btn ghost sm" data-act="p-voice">Voice ' + (S.voice.on ? 'on' : 'off') + '</button></div>' +
+    '<div class="pl-bar"><i id="pl-bar" style="width:' + Math.round(P.tot / P.total * 100) + '%"></i></div>' +
+    '<div class="pl-main"><svg class="orb" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104" class="orb-track"/><circle id="orb-ring" cx="110" cy="110" r="104" class="orb-ring" transform="rotate(-90 110 110)"/><circle id="orb-in" cx="110" cy="110" r="70" class="orb-in"/></svg>' +
+    '<div class="orb-txt"><div id="orb-lbl" class="orb-lbl"></div><div id="orb-num" class="orb-num"></div></div></div>' +
+    '<div class="pl-info"><h2>' + esc(step.n) + '</h2><p>' + esc(step.say) + '</p></div>' +
+    '<div class="pl-next">' + (next ? 'Next: <b>' + esc(next.n) + '</b>' : 'Last step') + '</div>' +
+    (P.bgm ? '<div class="pl-msg">' + (P.bgm === 'external' ? 'This is a streaming link. <a href="' + esc(P.bgmUrl) + '" target="_blank" rel="noopener">Open it in another tab</a> and start playing there.' : 'Music could not start. Check the file or link in session settings.') + '</div>' : '') +
+    (P.confirm ? '<div class="pl-conf"><b>End this session?</b><div class="row ctr gap wr"><button type="button" class="btn" data-act="p-resume">Keep going</button><button type="button" class="btn pri" data-act="p-save">End and save progress</button><button type="button" class="btn ghost" data-act="p-discard">Discard</button></div></div>' : '') +
+    '<div class="pl-ctl"><button type="button" class="btn round" data-act="p-prev" aria-label="Previous step">&#9664;&#9664;</button><button type="button" class="btn pri big" data-act="p-pause">' + (P.paused ? 'Resume' : 'Pause') + '</button><button type="button" class="btn round" data-act="p-next" aria-label="Next step">&#9654;&#9654;</button></div>' +
+    '<div class="pl-tog"><button type="button" class="btn ghost sm" data-act="p-repeat">Repeat cue</button>' + (S.music[P.id] ? '<button type="button" class="btn ghost sm" data-act="p-music">Music ' + (P.music ? 'on' : 'off') + '</button>' : '') + '</div></div>';
+  host.innerHTML = h; updatePlayerLive();
+}
+function updatePlayerLive() {
+  if (!P || P.done) return;
+  var step = P.steps[P.i], bar = $('#pl-bar'), ring = $('#orb-ring'), inn = $('#orb-in'), lbl = $('#orb-lbl'), num = $('#orb-num'); if (!ring) return;
+  var C = 2 * Math.PI * 104;
+  if (bar) bar.style.width = Math.round(P.tot / P.total * 100) + '%';
+  ring.setAttribute('stroke-dasharray', (C * clamp(P.st / step.sec, 0, 1)).toFixed(1) + ' ' + C.toFixed(1));
+  if (step.pace) {
+    var pa = pacerAt(step, P.st), r = 36 + 66 * pa.frac;
+    inn.setAttribute('r', r.toFixed(1)); lbl.textContent = phaseLabel(step, pa); num.textContent = pa.ph === 'ready' ? '' : pa.rem;
+  } else {
+    inn.setAttribute('r', (step.rest ? 50 : 62 + 4 * Math.sin(P.tot * 1.2)).toFixed(1)); lbl.textContent = step.rest ? 'Rest' : ''; num.textContent = mmss(step.sec - P.st);
+  }
+}
+
+/* --- 50_views --- */
+/* ===== Views: helpers, Today, Plan, Sessions, sheets ===== */
+var UI = { tab: 'today', date: null, sessF: 'all', wsub: 'cycle', msub: 'aware', sheet: null, edit: null, mg: null, bodyF: null, calM: 0 };
+function A(o) { var s = ''; for (var k in o) if (o[k] !== undefined && o[k] !== null) s += ' data-' + k + '="' + esc(o[k]) + '"'; return s; }
+function BT(label, act, o, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-act="' + act + '"' + A(o || {}) + '>' + label + '</button>'; }
+function CH(label, act, o, on) { return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="' + act + '"' + A(o || {}) + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>'; }
+function cv(c) { return 'var(--c-' + c + ')'; }
+function timeRange(b) { return fmt12(b.s) + ' to ' + fmt12(b.s + b.d); }
+function polar(cx, cy, r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arcPath(cx, cy, r, a0, a1) { var p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2); }
+function mDeg(m) { return (m / 1440) * 360 + 180; }
+function greet() { var h = nowDate().getHours(); return h < 5 ? 'Rest well' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 21 ? 'Good evening' : 'Good night'; }
+function pctTxt(x) { return Math.round(x * 100) + '%'; }
+function ringSvg(cx, cy, r, w, pct, color) {
+  var C = 2 * Math.PI * r, v = clamp(pct, 0, 1);
+  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" class="rtrack" stroke-width="' + w + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-dasharray="' + (C * v).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"' + (v <= 0.001 ? ' opacity="0"' : '') + '/>';
+}
+function dialSvg(k, p, r, now) {
+  var isT = k === todayKey(), cx = 150, cy = 150, s = '<svg class="dial" viewBox="-16 -16 332 332" role="img" aria-label="24-hour day dial with progress rings">';
+  s += '<circle cx="150" cy="150" r="134" fill="none" class="rtrack" stroke-width="16"/>';
+  var first = p.blocks.length ? p.blocks[0].s : 360;
+  p.blocks.forEach(function (b) {
+    var st = blockState(k, b, now, isT), a0 = mDeg(b.s), endM = Math.min(b.s + b.d, b.id === 'sleep' ? 1440 + first : 1440 + 0), a1 = mDeg(Math.max(b.s + 8, endM) - 0);
+    if (b.s + b.d > 1440 && b.id !== 'sleep') a1 = mDeg(1440);
+    if (a1 - a0 < 2) a1 = a0 + 2;
+    s += '<path d="' + arcPath(cx, cy, 134, a0 + 0.6, a1 - 0.6) + '" class="arc ' + st + (b.work ? ' work' : '') + '" fill="none" stroke-width="' + (b.work ? 8 : 16) + '" style="stroke:' + (b.work ? 'var(--c-work)' : cv(b.c)) + '" data-act="blk" data-id="' + esc(b.id) + '" data-k="' + k + '"><title>' + esc(b.t) + ' ' + timeRange(b) + '</title></path>';
+  });
+  [['12a', 0], ['6a', 360], ['12p', 720], ['6p', 1080]].forEach(function (t) { var q = polar(150, 150, 150, mDeg(t[1])); s += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 3).toFixed(1) + '" text-anchor="middle" class="tick">' + t[0] + '</text>'; });
+  var radii = [{ c: 'move', r: 106 }, { c: 'mind', r: 95 }, { c: 'nourish', r: 84 }, { c: 'rest', r: 73 }, { c: 'grow', r: 62 }];
+  radii.forEach(function (q) { var v = catPct(r, q.c); s += ringSvg(cx, cy, q.r, 8, v == null ? 0 : v, cv(q.c)); });
+  if (isT) { var nd = mDeg(now), q1 = polar(cx, cy, 124, nd), q2 = polar(cx, cy, 143, nd), q3 = polar(cx, cy, 134, nd); s += '<line x1="' + q1[0].toFixed(1) + '" y1="' + q1[1].toFixed(1) + '" x2="' + q2[0].toFixed(1) + '" y2="' + q2[1].toFixed(1) + '" class="nowline"/><circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="5" class="nowdot"/>'; }
+  s += '<text x="150" y="146" text-anchor="middle" class="dpct">' + Math.round(r.pct * 100) + '<tspan class="dsm">%</tspan></text><text x="150" y="166" text-anchor="middle" class="dlbl">' + (isT ? fmt12(now) : dateLabel(k)) + '</text></svg>';
+  return s;
+}
+function blkActions(k, b, st) {
+  if (b.work || b.excused) return '';
+  var h = '';
+  if (st === 'done' || st === 'part' || st === 'skip') return '<button type="button" class="btn ghost sm" data-act="undo" data-id="' + esc(b.id) + '" data-k="' + k + '">Undo</button>';
+  if (b.sess) h += BT('Start', 'play', { sess: b.sess, id: b.id, k: k }, 'pri sm');
+  else if (b.tag === 'checkin') h += BT('Journal', 'go', { tab: 'mind', sub: 'journal' }, 'pri sm');
+  else if (b.tag === 'read') h += BT('Log pages', 'go', { tab: 'mind', sub: 'read' }, 'pri sm');
+  else if (b.tag === 'aware') h += BT('Open', 'go', { tab: 'mind', sub: 'aware' }, 'sm');
+  h += BT('Done', 'done', { id: b.id, k: k }, (b.sess || b.tag === 'checkin' || b.tag === 'read' ? '' : 'pri ') + 'sm') + BT('Skip', 'skip', { id: b.id, k: k }, 'ghost sm');
+  return h;
+}
+function stLabel(st) { return { done: 'Done', part: 'Partly done', skip: 'Skipped', excused: 'Excused', now: 'Now', late: 'Pending', todo: '', band: '' }[st] || ''; }
+function blkRow(k, b, now, isT) {
+  var st = blockState(k, b, now, isT), tag = stLabel(st), l = statusOf(k, b.id);
+  return '<div class="blk st-' + st + (b.opt ? ' opt' : '') + '"><span class="bar" style="background:' + (b.work ? 'var(--c-work)' : cv(b.c)) + '"></span>' +
+    '<button type="button" class="bmain" data-act="blk" data-id="' + esc(b.id) + '" data-k="' + k + '"><span class="bt">' + esc(b.t) + (b.opt && !b.work ? ' <em class="opt">optional</em>' : '') + '</span><span class="bs">' + timeRange(b) + ' &middot; ' + durText(b.d) + (b.sess ? ' &middot; guided' : '') + (tag ? ' &middot; <b class="tag t-' + st + '">' + tag + (l && l.mins && st === 'part' ? ' ' + l.mins + ' min' : '') + '</b>' : '') + '</span></button>' +
+    '<span class="ba">' + blkActions(k, b, st) + '</span></div>';
+}
+function ctxChips(k, c) {
+  var h = '';
+  if (!c.weekend) h += CH(c.wfo ? 'Office day' : 'Work from home', 'ctx', { f: 'wfo', k: k }, c.wfo);
+  if (c.cls) h += CH('YIC class ' + fmt12(toMin(S.set.clsStart)).replace(':00', '') + ' to ' + fmt12(toMin(S.set.clsEnd)).replace(':00', ''), 'ctx', { f: 'cls', k: k }, true);
+  else if (c.dow !== 0) h += CH('No class', 'ctx', { f: 'cls', k: k }, false);
+  if (!c.weekend) h += CH(c.swim ? 'Swim ' + fmt12(toMin(S.set.swimStart)).replace(':00', '') : (c.swimExcused ? 'Swim off: period' : 'No swim'), 'ctx', { f: 'swim', k: k }, c.swim);
+  h += CH(c.low ? 'Low-energy mode on' : 'Low-energy mode', 'ctx', { f: 'low', k: k }, c.low);
+  return h;
+}
+function phaseBadge(c) { var ph = PHASE[c.ph], cy = c.cyc; return '<span class="phase" style="--pc:' + ph.c + '"><i></i>' + ph.n + (cy.known ? ' &middot; day ' + cy.day : '') + '</span>'; }
+function viewToday() {
+  var k = todayKey(), p = planFor(k), c = p.c, r = ringsFor(k), now = nowMin(), D = S.days[k] || {}, h = '';
+  var nextB = p.blocks.filter(function (b) { return !b.work && !b.excused && !statusOf(k, b.id) && b.s + b.d > now; })[0];
+  var nowB = p.blocks.filter(function (b) { return !b.work && b.s <= now && now < b.s + b.d && !statusOf(k, b.id); })[0];
+  var cur = nowB || nextB;
+  h += '<section class="hero"><div><p class="eyebrow">' + DOWL[c.dow] + ', ' + dateLabel(k).split(' ').slice(1).join(' ') + '</p><h1>' + greet() + ', ' + esc(S.set.name) + '</h1><p class="mut">' + phaseBadge(c).replace('class="phase"', 'class="phase"') + (c.exam >= 0 && c.exam <= 120 ? ' <span class="pill">Exam in ' + c.exam + ' days</span>' : '') + '</p></div></section>';
+  h += '<div class="chips ctxs">' + ctxChips(k, c) + '</div>';
+  h += '<section class="card dialcard">' + dialSvg(k, p, r, now) + '<div class="legend">' + ['move', 'mind', 'nourish', 'rest', 'grow'].map(function (q) { var v = catPct(r, q); return '<span class="lg"><i style="background:' + cv(q) + '"></i>' + CATS[q].n + ' <b>' + (v == null ? '-' : pctTxt(v)) + '</b></span>'; }).join('') + '</div>' +
+    '<div class="parts">' + DAYPARTS.map(function (d, i) { var key = ['morning', 'afternoon', 'evening', 'night'][i], pp = r.parts[key], v = pp[0] ? pp[1] / pp[0] : null; return '<div class="part"><svg viewBox="0 0 44 44" aria-hidden="true">' + ringSvg(22, 22, 17, 5, v || 0, 'var(--accent)') + '</svg><span><b>' + d[0] + '</b><em>' + (pp[0] ? Math.round(pp[1]) + '/' + pp[0] : 'none') + '</em></span></div>'; }).join('') + '</div></section>';
+  if (c.low) h += '<div class="note"><b>Low-energy mode.</b> Only the essentials are kept: sleep, meals, class, and gentle practices. Everything else is marked optional. Be kind to yourself today.</div>';
+  if (c.swimExcused) h += '<div class="note period"><b>Swimming skipped for your period.</b> It will not break your streak. Gentle yoga replaces it. ' + BT('I will swim anyway', 'ctx', { f: 'swim', k: k, v: 1 }, 'sm') + '</div>';
+  if (cur) {
+    var mins = cur.s - now, when = nowB ? 'Happening now' : (mins < 60 ? 'In ' + mins + ' min' : 'At ' + fmt12(cur.s));
+    h += '<section class="card nextcard" style="--cc:' + cv(cur.c) + '"><p class="eyebrow">' + when + '</p><h2>' + esc(cur.t) + '</h2><p class="mut">' + timeRange(cur) + ' &middot; ' + durText(cur.d) + '</p>' + (cur.note ? '<p>' + esc(cur.note) + '</p>' : '') + '<div class="row gap wr">' + blkActions(k, cur, null) + BT('Details', 'blk', { id: cur.id, k: k }, 'ghost sm') + '</div></section>';
+  } else h += '<section class="card nextcard"><p class="eyebrow">Day complete</p><h2>Everything for today is handled</h2><p class="mut">Rest, hydrate, and sleep well. Tomorrow is planned already.</p></section>';
+  /* check-in */
+  var tg = targets();
+  h += '<section class="card"><h3>Quick check-in</h3><div class="grid2">' +
+    '<div><p class="lbl">Water (glasses of 250 ml)</p><div class="stepper"><button type="button" class="btn round" data-act="water" data-d="-1" aria-label="Less water">-</button><b>' + (D.water || 0) + ' / ' + S.set.waterGoal + '</b><button type="button" class="btn round" data-act="water" data-d="1" aria-label="More water">+</button></div></div>' +
+    '<div><p class="lbl">Sleep last night (hours)</p><input type="number" step="0.5" min="0" max="14" inputmode="decimal" value="' + (D.sleep != null ? D.sleep : '') + '" placeholder="e.g. 7.5" data-chg="dayf" data-f="sleep" aria-label="Sleep hours"></div></div>' +
+    '<p class="lbl">Mood</p><div class="chips">' + ['Low', 'Meh', 'Okay', 'Good', 'Great'].map(function (t, i) { return CH(t, 'mood', { f: 'mood', v: i + 1 }, D.mood === i + 1); }).join('') + '</div>' +
+    '<p class="lbl">Energy</p><div class="chips">' + ['Drained', 'Low', 'Steady', 'Good', 'High'].map(function (t, i) { return CH(t, 'mood', { f: 'energy', v: i + 1 }, D.energy === i + 1); }).join('') + '</div>' +
+    '<div class="grid2"><div><p class="lbl">Steps today (goal ' + S.set.steps.toLocaleString() + ')</p><input type="number" min="0" inputmode="numeric" value="' + (D.steps != null ? D.steps : '') + '" data-chg="dayf" data-f="steps" aria-label="Steps"></div><div><p class="lbl">Fluid goal</p><p class="big2">' + (tg.water / 1000).toFixed(1) + ' L</p></div></div></section>';
+  /* timeline */
+  h += '<section><h3 class="sec">Today\'s timeline</h3><div class="tl">' + p.blocks.map(function (b) { return blkRow(k, b, now, true); }).join('') + '</div><p class="mut sm">Tap any item for details, to shift its time, or to start a guided session. ' + BT('Add my own block', 'sheet', { t: 'custom' }, 'ghost sm') + '</p></section>';
+  return h;
+}
+/* ----- Plan ----- */
+function viewPlan() {
+  var k = UI.date || todayKey(), p = planFor(k), c = p.c, now = nowMin(), isT = k === todayKey(), r = ringsFor(k), h = '';
+  var d = fromKey(k), mon = addDays(k, -((d.getDay() + 6) % 7)), sp = sleepPlan(k);
+  h += '<h1>Plan</h1><div class="datenav"><button type="button" class="btn round" data-act="pdate" data-d="-7" aria-label="Previous week">&lsaquo;</button><b>' + dateLabel(mon) + ' to ' + dateLabel(addDays(mon, 6)) + '</b><button type="button" class="btn round" data-act="pdate" data-d="7" aria-label="Next week">&rsaquo;</button></div>';
+  h += '<div class="week">';
+  for (var i = 0; i < 7; i++) {
+    var kk = addDays(mon, i), cc = ctxFor(kk), rr = ringsFor(kk), tags = [];
+    if (!cc.weekend) tags.push(cc.wfo ? 'Office' : 'Home'); if (cc.cls) tags.push('Class'); if (cc.swim) tags.push('Swim'); if (cc.swimExcused || cc.period) tags.push('Period');
+    h += '<button type="button" class="wd' + (kk === k ? ' sel' : '') + (kk === todayKey() ? ' tod' : '') + '" data-act="pdate-set" data-k="' + kk + '"><span>' + DOW[(i + 1) % 7] + '</span><b>' + fromKey(kk).getDate() + '</b><svg viewBox="0 0 30 30" aria-hidden="true">' + ringSvg(15, 15, 11, 4, kk <= todayKey() ? rr.pct : 0, 'var(--accent)') + '</svg><em>' + tags.join(' ') + '</em></button>';
+  }
+  h += '</div>';
+  h += '<section class="card"><h2>' + DOWL[c.dow] + ' ' + dateLabel(k).split(' ').slice(1).join(' ') + '</h2><div class="chips ctxs">' + ctxChips(k, c) + '</div><p class="mut">' + phaseBadge(c) + ' <span class="sm">' + esc(PHASE[c.ph].tip) + '</span></p>';
+  h += '<div class="note soft"><b>Sleep plan:</b> lights out about ' + fmt12(sp.bed) + ' for ' + sp.hours.toFixed(1) + ' hours before ' + fmt12(sp.wake) + (sp.nextCls ? ' (class morning).' : '.') + (sp.hours < S.set.sleepGoal - 0.25 ? ' That is ' + (S.set.sleepGoal - sp.hours).toFixed(1) + ' h short of your ' + S.set.sleepGoal + ' h goal, so the plan adds a short Yoga Nidra rest in the afternoon.' : '') + '</div></section>';
+  h += '<div class="tl">' + p.blocks.map(function (b) { return blkRow(k, b, now, isT); }).join('') + '</div>';
+  if (p.hidden.length) h += '<p class="mut sm">Hidden: ' + p.hidden.map(function (b) { return '<button type="button" class="chip" data-act="restore" data-id="' + esc(b.id) + '">Restore ' + esc(b.t) + '</button>'; }).join(' ') + '</p>';
+  h += '<p>' + BT('Add my own block', 'sheet', { t: 'custom' }, 'sm') + (Object.keys(S.over).length ? ' ' + BT('Reset all time changes', 'reset-over', {}, 'ghost sm') : '') + '</p>';
+  var cust = S.custom; if (cust.length) h += '<section class="card"><h3>My custom blocks</h3>' + cust.map(function (cb) { return '<div class="rowx"><span><b>' + esc(cb.t) + '</b><br><span class="mut sm">' + fmt12(cb.s) + ' &middot; ' + durText(cb.d) + ' &middot; ' + cb.days.map(function (x) { return DOW[x]; }).join(' ') + '</span></span>' + BT('Remove', 'cust-del', { id: cb.id }, 'ghost sm') + '</div>'; }).join('') + '</section>';
+  h += '<p class="mut sm">Plan changes you make by tapping a block (time shift, duration, hide) apply to that block on every matching day. Day toggles above only affect the date you picked.</p>';
+  return h;
+}
+/* ----- Sessions ----- */
+function sessCard(s) {
+  var m = S.music[s.id];
+  return '<button type="button" class="scard" data-act="sheet" data-t="sess" data-id="' + s.id + '"><span class="sc-top"><b>' + esc(s.t) + '</b><span class="pill">' + s.mins + ' min</span></span><span class="sc-d">' + esc(s.desc.length > 110 ? s.desc.slice(0, 108) + '...' : s.desc) + '</span><span class="sc-tags"><em>' + SCAT[s.cat] + '</em>' + (s.safePeriod ? '<em class="ok">Period-friendly</em>' : '') + (s.avoidPeriod ? '<em class="warn">Skip on period</em>' : '') + (m ? '<em>Music</em>' : '') + (S.cues[s.id] ? '<em>Custom cues</em>' : '') + '</span></button>';
+}
+function viewSessions() {
+  var c = ctxFor(todayKey()), list = SESSIONS.filter(function (s) { return UI.sessF === 'all' || s.cat === UI.sessF; }), h = '<h1>Sessions</h1><p class="mut">Guided practice with spoken cues, a breath pacer and optional music. Tap one to read, edit cues, or start.</p>';
+  var rec = [moveSession(c), c.period ? 'nidra20' : 'b478', c.exam < 30 && c.exam >= 0 ? 'trataka' : 'coherent'];
+  h += '<section class="card"><h3>Suggested for today</h3><div class="sgrid">' + rec.filter(function (x, i) { return rec.indexOf(x) === i; }).map(function (id) { return sessCard(SESSBY[id]); }).join('') + '</div></section>';
+  h += '<div class="chips scroll">' + CH('All', 'sessf', { v: 'all' }, UI.sessF === 'all') + Object.keys(SCAT).map(function (q) { return CH(SCAT[q], 'sessf', { v: q }, UI.sessF === q); }).join('') + '</div>';
+  h += '<div class="sgrid">' + list.map(sessCard).join('') + '</div>';
+  return h;
+}
+function stepRows(steps) { return '<ol class="steps">' + steps.map(function (s) { return '<li><b>' + esc(s.n) + '</b> <span class="mut">' + (s.cues && s.cues.length > 3 ? mmss(s.sec) + ', ' + s.cues.length + ' cues' : mmss(s.sec)) + '</span><br><span class="sm mut">' + esc(s.say || (s.cues ? s.cues.slice(0, 3).map(function (c) { return c[1]; }).join(', ') + '...' : '')) + '</span></li>'; }).join('') + '</ol>'; }
+function musicBlock(id) {
+  var m = S.music[id], h = '<h3>Music or audio</h3>';
+  if (m) {
+    h += '<div class="rowx"><span><b>' + esc(m.name || (m.type === 'file' ? 'Audio file' : 'Link')) + '</b><br><span class="mut sm">' + (m.type === 'file' ? 'Stored on this device' : esc(m.url)) + '</span></span>' + BT('Remove', 'music-del', { id: id }, 'ghost sm') + '</div>' +
+      '<label class="lbl">Volume <input type="range" min="0" max="100" value="' + Math.round((m.vol == null ? 0.6 : m.vol) * 100) + '" data-inp="music-vol" data-id="' + id + '"></label>' +
+      '<label class="chk"><input type="checkbox" data-chg="music-loop" data-id="' + id + '"' + (m.loop !== false ? ' checked' : '') + '> Loop during the session</label>' +
+      '<div class="row gap wr">' + BT('Preview', 'music-prev', { id: id }, 'sm') + (m.type === 'link' ? '<a class="btn ghost sm" href="' + esc(m.url) + '" target="_blank" rel="noopener">Open link</a>' : '') + '</div>';
+  } else h += '<p class="mut sm">Add a calming track, a nidra recording, or your dance playlist. Files stay on this device. Links to direct audio files play inside the app; YouTube and Spotify links open in a new tab.</p>';
+  h += '<div class="row gap wr"><label class="btn sm" for="mfile">' + (m ? 'Replace audio file' : 'Choose audio file') + '</label><input type="file" id="mfile" accept="audio/*" hidden data-chg="music-file" data-id="' + id + '"></div>' +
+    '<div class="row gap"><input type="url" id="mlink" placeholder="Paste a link: https://..." aria-label="Music link" value="' + (m && m.type === 'link' ? esc(m.url) : '') + '">' + BT('Save link', 'music-link', { id: id }, 'sm') + '</div>';
+  return h;
+}
+function sheetSess(id) {
+  var s = SESSBY[id], steps = stepsOf(id), h = '<h2>' + esc(s.t) + '</h2><p class="mut">' + Math.round(stepsTotal(steps) / 60) + ' min &middot; ' + SCAT[s.cat] + '</p><p>' + esc(s.desc) + '</p>';
+  var cyc = ctxFor(todayKey());
+  if (cyc.period && s.avoidPeriod) h += '<div class="note period">Your cycle shows a period today. This practice is better skipped; choose a period-friendly one.</div>';
+  h += '<div class="row gap wr">' + BT('Start session', 'play', { sess: id }, 'pri') + (S.music[id] ? BT('Start without music', 'play', { sess: id, nomusic: 1 }, '') : '') + '</div>';
+  h += '<details class="det"><summary>Instructions and cues (' + steps.length + ' steps)</summary>' + stepRows(steps) + '</details>';
+  h += '<div class="row gap wr">' + BT('Edit cues and instructions', 'cues-edit', { id: id }, 'sm') + (S.cues[id] ? BT('Reset to original', 'cues-reset', { id: id }, 'ghost sm') : '') + '</div>';
+  h += '<div class="sep"></div>' + musicBlock(id);
+  return h;
+}
+function sheetCues(id) {
+  var e = UI.edit; if (!e) return '';
+  var h = '<h2>Edit cues</h2><p class="mut sm">' + esc(SESSBY[id].t) + '. Each step has a name, a duration and what the voice says. Steps with many timed cues (like body rotation) keep their timing.</p>';
+  h += e.steps.map(function (s, i) {
+    return '<div class="cue"><div class="cue-h"><b>Step ' + (i + 1) + '</b><span>' + BT('Up', 'cue-up', { i: i }, 'ghost xs') + BT('Down', 'cue-dn', { i: i }, 'ghost xs') + BT('Delete', 'cue-del', { i: i }, 'ghost xs') + '</span></div>' +
+      '<input type="text" value="' + esc(s.n) + '" data-ci="n" data-i="' + i + '" aria-label="Step name">' +
+      '<div class="row gap"><label class="lbl">Seconds <input type="number" min="5" max="1800" value="' + s.sec + '" data-ci="sec" data-i="' + i + '"' + (s.cues ? ' disabled' : '') + '></label></div>' +
+      '<textarea rows="3" data-ci="say" data-i="' + i + '" aria-label="Spoken cue">' + esc(s.say || '') + '</textarea></div>';
+  }).join('');
+  h += '<div class="row gap wr">' + BT('Add a step', 'cue-add', {}, 'sm') + BT('Save cues', 'cue-save', { id: id }, 'pri') + BT('Cancel', 'sheet', { t: 'sess', id: id }, 'ghost') + '</div>';
+  return h;
+}
+function syncEdit() {
+  if (!UI.edit) return;
+  $$('[data-ci]').forEach(function (el) { var s = UI.edit.steps[+el.dataset.i]; if (!s) return; var f = el.dataset.ci; if (f === 'sec') { if (!el.disabled) s.sec = clamp(+el.value || 30, 5, 1800); } else s[f] = el.value; });
+}
+function sheetBlk(k, id) {
+  var p = planFor(k), b = p.blocks.filter(function (x) { return x.id === id; })[0]; if (!b) return '<p>That item is no longer in the plan.</p>';
+  var st = blockState(k, b, nowMin(), k === todayKey()), l = statusOf(k, id), h = '<p class="eyebrow">' + CATS[b.c].n + '</p><h2>' + esc(b.t) + '</h2><p class="mut">' + timeRange(b) + ' &middot; ' + durText(b.d) + '</p>';
+  if (b.note) h += '<p>' + esc(b.note) + '</p>';
+  if (b.sess) h += '<p class="mut sm">Guided session: ' + esc(SESSBY[b.sess].t) + '</p>';
+  if (!b.work && !b.excused) {
+    h += '<div class="row gap wr">' + (b.sess ? BT('Start session', 'play', { sess: b.sess, id: id, k: k }, 'pri') : '') + BT('Mark done', 'done', { id: id, k: k }, b.sess ? '' : 'pri') + BT('Did half', 'part', { id: id, k: k }) + BT('Skip', 'skip', { id: id, k: k }, 'ghost') + (l ? BT('Undo', 'undo', { id: id, k: k }, 'ghost') : '') + '</div>';
+    h += '<label class="lbl">Note for this item<input type="text" value="' + esc(l && l.note || '') + '" data-chg="blk-note" data-id="' + id + '" data-k="' + k + '" placeholder="optional"></label>';
+  }
+  if (!b.custom || true) {
+    h += '<div class="sep"></div><h3>Adjust this item (all matching days)</h3><div class="row gap wr">' + BT('15 min earlier', 'shift', { id: id, d: -15 }, 'sm') + BT('15 min later', 'shift', { id: id, d: 15 }, 'sm') + BT('Shorter', 'dur', { id: id, d: -5 }, 'sm') + BT('Longer', 'dur', { id: id, d: 5 }, 'sm') + (b.custom ? BT('Delete', 'cust-del', { id: id }, 'ghost sm') : BT('Hide', 'hide', { id: id }, 'ghost sm')) + (S.over[id] && !b.custom ? BT('Reset', 'reset-blk', { id: id }, 'ghost sm') : '') + '</div>';
+  }
+  return h;
+}
+function sheetCustom() {
+  var days = UI.cdays || [1, 2, 3, 4, 5];
+  return '<h2>Add my own block</h2><label class="lbl">Title<input type="text" id="cb-t" placeholder="e.g. Flute practice"></label><div class="grid2"><label class="lbl">Start<input type="time" id="cb-s" value="19:00"></label><label class="lbl">Minutes<input type="number" id="cb-d" value="20" min="5" max="240"></label></div>' +
+    '<label class="lbl">Category<select id="cb-c">' + Object.keys(CATS).filter(function (x) { return x !== 'work' && x !== 'travel'; }).map(function (x) { return '<option value="' + x + '">' + CATS[x].n + '</option>'; }).join('') + '</select></label>' +
+    '<p class="lbl">Days</p><div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { return CH(DOW[d], 'cdays', { d: d }, days.indexOf(d) >= 0); }).join('') + '</div>' +
+    '<label class="chk"><input type="checkbox" id="cb-o" checked> Optional (does not count against your daily ring)</label>' +
+    '<label class="lbl">Link a guided session<select id="cb-x"><option value="">None</option>' + SESSIONS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.t) + '</option>'; }).join('') + '</select></label>' +
+    '<div class="row gap">' + BT('Add block', 'cust-add', {}, 'pri') + BT('Cancel', 'sheet-close', {}, 'ghost') + '</div>';
+}
+
+/* --- 55_views2 --- */
+/* ===== Views: Wellness, Mind, Me ===== */
+function guideHTML(g) { return '<h2>' + esc(g.t) + '</h2><p class="mut">' + esc(g.sub) + '</p>' + g.secs.map(function (s, i) { return '<details class="det"' + (i === 0 ? ' open' : '') + '><summary>' + esc(s.h) + '</summary><ul>' + s.l.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></details>'; }).join(''); }
+function subnav(list, cur, act) { return '<div class="chips scroll">' + list.map(function (x) { return CH(x[1], act, { v: x[0] }, cur === x[0]); }).join('') + '</div>'; }
+function sparkSvg(vals, w, h, max, min) {
+  var n = vals.length, pts = [], lo = min == null ? 0 : min, hi = max;
+  vals.forEach(function (v, i) { if (v != null) pts.push((n > 1 ? i / (n - 1) * (w - 8) + 4 : w / 2).toFixed(1) + ',' + (h - 4 - (clamp(v, lo, hi) - lo) / (hi - lo) * (h - 8)).toFixed(1)); });
+  if (pts.length < 2) return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '"><text x="' + w / 2 + '" y="' + h / 2 + '" text-anchor="middle" class="tick">not enough data</text></svg>';
+  return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + pts.map(function (q) { var a = q.split(','); return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="2.5" fill="var(--accent)"/>'; }).join('') + '</svg>';
+}
+function lineChart(arr, key, color) {
+  var pts = arr.filter(function (x) { return x[key] != null; }); if (pts.length < 2) return '<p class="mut sm">Add at least two ' + key + ' entries to see a chart.</p>';
+  var w = 300, h = 110, vals = pts.map(function (x) { return x[key]; }), lo = Math.min.apply(null, vals) - 1, hi = Math.max.apply(null, vals) + 1;
+  var xy = pts.map(function (x, i) { return [4 + i / (pts.length - 1) * (w - 8), h - 6 - (x[key] - lo) / (hi - lo) * (h - 14)]; });
+  return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + key + ' trend"><polyline points="' + xy.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>' + xy.map(function (q) { return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3" fill="' + color + '"/>'; }).join('') + '<text x="4" y="10" class="tick">' + hi.toFixed(1) + '</text><text x="4" y="' + (h - 1) + '" class="tick">' + lo.toFixed(1) + '</text></svg>';
+}
+var SYMP = ['Cramps', 'Low mood', 'Bloating', 'Fatigue', 'Headache', 'Cravings', 'Back pain', 'Tender breasts'];
+function calHTML() {
+  var base = fromKey(todayKey()); base.setDate(1); base.setMonth(base.getMonth() + UI.calM);
+  var y = base.getFullYear(), m = base.getMonth(), lead = (new Date(y, m, 1, 12).getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate(), t = todayKey(), h = '<div class="cal"><div class="cal-h"><button type="button" class="btn round" data-act="calm" data-d="-1" aria-label="Previous month">&lsaquo;</button><b>' + MON[m] + ' ' + y + '</b><button type="button" class="btn round" data-act="calm" data-d="1" aria-label="Next month">&rsaquo;</button></div><div class="cal-g">';
+  ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d) { h += '<i class="dw">' + d + '</i>'; });
+  for (var i = 0; i < lead; i++) h += '<i></i>';
+  for (var d = 1; d <= nd; d++) {
+    var k = y + '-' + pad2(m + 1) + '-' + pad2(d), ci = cycleInfo(k), cl = 'cd';
+    if (ci.known) { cl += ' ph-' + ci.phase; if (k > t) cl += ' fc'; } if (k === t) cl += ' td';
+    h += '<span class="' + cl + '" title="' + (ci.known ? PHASE[ci.phase].n : '') + '">' + d + '</span>';
+  }
+  return h + '</div><p class="mut sm">Dark pink: period. Teal: follicular. Gold: ovulatory window. Violet: luteal. Faded days are forecasts.</p></div>';
+}
+function viewCycle() {
+  var k = todayKey(), ci = cycleInfo(k), ph = PHASE[ci.phase], cs = cycleStats(), h = '';
+  var D = S.days[k] || {}, sym = S.period.sym[k] || [];
+  h += '<section class="card phasecard" style="--pc:' + ph.c + '"><p class="eyebrow">Right now</p><h2>' + ph.n + (ci.known ? ', day ' + ci.day : '') + '</h2><p>' + esc(ph.tip) + '</p>';
+  if (ci.known) { var dn = diffDays(ci.next, k); h += '<p class="mut">Next period expected about <b>' + dateLabel(ci.next) + '</b> ' + (dn === 1 ? '(tomorrow)' : dn > 0 ? '(in ' + dn + ' days)' : dn === 0 ? '(today)' : '(' + (-dn) + ' days late)') + '. Based on ' + (cs.learned ? (cs.learned > 1 ? 'your last ' + cs.learned + ' cycles' : 'your logged cycle') : 'a default ' + cs.len + '-day cycle until you log more') + '.</p>'; if (ci.pms) h += '<div class="note soft">PMS window: go easier on intensity, sleep a little earlier, and favour magnesium-rich foods.</div>'; }
+  h += '<div class="row gap wr">' + BT('Period started today', 'p-start', {}, 'pri') + BT('Period ended today', 'p-end', {}) + '</div>' +
+    '<div class="row gap"><label class="lbl">Log an earlier start <input type="date" id="p-date" max="' + k + '"></label>' + BT('Add', 'p-add', {}, 'sm') + '</div></section>';
+  h += '<section class="card"><h3>Symptoms today</h3><div class="chips">' + SYMP.map(function (s) { return CH(s, 'sym', { v: s }, sym.indexOf(s) >= 0); }).join('') + '</div></section>';
+  h += '<section class="card"><h3>Calendar</h3>' + calHTML() + '</section>';
+  var logs = S.period.logs.slice().sort(function (a, b) { return a.s < b.s ? 1 : -1; });
+  h += '<section class="card"><h3>History</h3>' + (logs.length ? '<p class="mut sm">Average cycle ' + cs.len + ' days, period ' + cs.plen + ' days' + (cs.learned ? '' : ' (defaults)') + '.</p>' + logs.map(function (l, i) { var prev = logs[i + 1], gap = prev ? diffDays(l.s, prev.s) : null; return '<div class="rowx"><span><b>' + dateLabel(l.s) + (l.e ? ' to ' + dateLabel(l.e) : ' (ongoing)') + '</b><br><span class="mut sm">' + (l.e ? (diffDays(l.e, l.s) + 1) + ' days' : '') + (gap ? ' &middot; cycle ' + gap + ' days' : '') + '</span></span>' + BT('Delete', 'p-del', { s: l.s }, 'ghost sm') + '</div>'; }).join('') : '<p class="mut">No periods logged yet. Tap "Period started today" or add an earlier date, and the plan will adapt automatically.</p>') + '</section>';
+  h += '<section class="card">' + guideHTML(GUIDES.cycle) + '</section>';
+  return h;
+}
+function viewBody() {
+  var t = targets(), h = '', lb = lastBody(), wh = lb && lb.waist ? lb.waist / S.set.ht : null;
+  h += '<section class="card"><h2>Your targets</h2><div class="stats">' +
+    '<div><b>' + t.bmi.toFixed(1) + '</b><span>BMI (' + (t.bmi < 18.5 ? 'low' : t.bmi < 23 ? 'healthy' : t.bmi < 25 ? 'upper healthy' : 'above range') + ')</span></div>' +
+    '<div><b>' + t.tdee + '</b><span>kcal/day to maintain</span></div><div><b>' + t.kcal + '</b><span>kcal/day for slow fat loss</span></div>' +
+    '<div><b>' + t.pLo + ' to ' + t.pHi + ' g</b><span>protein per day</span></div><div><b>' + (t.water / 1000).toFixed(1) + ' L</b><span>fluids per day</span></div><div><b>&lt; ' + t.waist + ' cm</b><span>waist (half your height)</span></div></div>' +
+    '<p class="mut sm">Estimates from the Mifflin-St Jeor formula with a light-activity factor, for age ' + S.set.age + ', ' + S.set.wt + ' kg and ' + S.set.ht + ' cm. A starting point, not a prescription. Change your stats in Me.</p>' + (wh ? '<p>Latest waist-to-height ratio: <b>' + wh.toFixed(2) + '</b> ' + (wh < 0.5 ? '(under 0.5, good)' : '(above 0.5, the goal is to bring it down)') + '</p>' : '') + '</section>';
+  h += '<section class="card"><h3>Log measurements</h3><div class="grid3"><label class="lbl">Weight kg<input type="number" step="0.1" inputmode="decimal" id="bm-w" value="' + (lb ? lb.wt : S.set.wt) + '"></label><label class="lbl">Waist cm<input type="number" step="0.5" inputmode="decimal" id="bm-c" placeholder="at navel"></label><label class="lbl">Hip cm<input type="number" step="0.5" inputmode="decimal" id="bm-h" placeholder="widest"></label></div>' + BT('Save today', 'bm-add', {}, 'pri') + '<p class="mut sm">Measure once a week, same time and clothes, before breakfast. Waist at the navel, relaxed breath out.</p></section>';
+  h += '<section class="card"><h3>Trends</h3><p class="lbl">Weight</p>' + lineChart(S.body, 'wt', 'var(--c-move)') + '<p class="lbl">Waist</p>' + lineChart(S.body, 'waist', 'var(--c-grow)') + (S.body.length ? '<div class="sep"></div>' + S.body.slice().reverse().slice(0, 8).map(function (b) { return '<div class="rowx"><span>' + dateLabel(b.k) + ': <b>' + b.wt + ' kg</b>' + (b.waist ? ', waist ' + b.waist + ' cm' : '') + (b.hip ? ', hip ' + b.hip + ' cm' : '') + '</span>' + BT('Delete', 'bm-del', { k: b.k }, 'ghost sm') + '</div>'; }).join('') : '') + '</section>';
+  h += '<section class="card">' + guideHTML(GUIDES.core) + '</section>';
+  return h;
+}
+function viewWellness() {
+  var sub = UI.wsub, h = '<h1>Wellness</h1>' + subnav([['cycle', 'Cycle'], ['body', 'Body and core'], ['food', 'Food'], ['hair', 'Hair'], ['sleep', 'Sleep']], sub, 'wsub');
+  if (sub === 'cycle') h += viewCycle();
+  else if (sub === 'body') h += viewBody();
+  else if (sub === 'food') { var c = ctxFor(todayKey()); h += '<section class="card phasecard" style="--pc:' + PHASE[c.ph].c + '"><p class="eyebrow">Eating for your phase</p><h3>' + PHASE[c.ph].n + '</h3><p>' + esc(PHASE[c.ph].tip) + '</p></section><section class="card">' + guideHTML(GUIDES.food) + '</section>'; }
+  else if (sub === 'hair') h += '<section class="card">' + guideHTML(GUIDES.hair) + '</section><section class="card"><h3>Scalp and circulation flow</h3><p class="mut">A short calming practice with scalp massage.</p>' + sessCard(SESSBY.hair_yoga) + '</section>';
+  else {
+    var sp = sleepPlan(todayKey()); h += '<section class="card"><h3>Tonight</h3><p>Lights out about <b>' + fmt12(sp.bed) + '</b>, wake ' + fmt12(sp.wake) + ' (' + sp.hours.toFixed(1) + ' hours).</p></section><section class="card">' + guideHTML(GUIDES.sleep) + '</section>';
+  }
+  h += '<p class="mut sm">' + esc(DISCLAIMER) + '</p>';
+  return h;
+}
+/* ----- Mind ----- */
+function awTasks(k) { return [awareFor(k, 'commute'), awareFor(k, 'anytime'), awareFor(k, 'eve')]; }
+function viewAware() {
+  var k = todayKey(), tasks = awTasks(k), done = S.aw[k] || {}, h = '<section class="card"><h2>Today\'s awareness practice</h2><p class="mut">Small, real-world attention exercises. Each takes one to three minutes inside your normal day.</p>';
+  tasks.forEach(function (a, i) { var on = !!done[a.id]; h += '<div class="aw' + (on ? ' on' : '') + '"><div><p class="eyebrow">' + ['On the way', 'During the day', 'Evening'][i] + '</p><b>' + esc(a.title) + '</b><p class="sm">' + esc(a.how) + '</p></div>' + BT(on ? 'Done' : 'Mark done', 'aw', { id: a.id }, on ? 'sm' : 'pri sm') + '</div>'; });
+  var cnt = 0, i; for (i = 0; i < 7; i++) cnt += Object.keys(S.aw[addDays(k, -i)] || {}).length;
+  h += '<p class="mut sm">' + cnt + ' awareness practices in the last 7 days.</p></section>';
+  h += '<section class="card"><h3>More ideas</h3>' + ['commute', 'anytime', 'eve'].map(function (w) { return '<details class="det"><summary>' + { commute: 'While going out', anytime: 'Through the day', eve: 'Evening memory recall' }[w] + '</summary><ul>' + AWARE.filter(function (a) { return a.when === w; }).map(function (a) { return '<li><b>' + esc(a.title) + '.</b> ' + esc(a.how) + '</li>'; }).join('') + '</ul></details>'; }).join('') + '</section>';
+  h += '<section class="card"><h3>Guided practices</h3><div class="sgrid">' + ['aware_walk', 'senses54321', 'mind_breath', 'trataka'].map(function (id) { return sessCard(SESSBY[id]); }).join('') + '</div></section>';
+  return h;
+}
+/* memory games */
+var MGAMES = [['digits', 'Digit span', 'See digits one by one, then type them back. The length grows as you succeed.'], ['seq', 'Colour sequence', 'Watch the pads light up, then repeat the pattern.'], ['words', 'Word recall', 'Study 8 yoga and anatomy terms for 25 seconds, then recall them.']];
+function memBest(g) { return Math.max.apply(null, [0].concat(S.mem.filter(function (m) { return m.g === g; }).map(function (m) { return m.score; }))); }
+function memLog(g, score) { S.mem.push({ k: todayKey(), g: g, score: score, t: nowTs() }); if (S.mem.length > 300) S.mem = S.mem.slice(-300); save(); }
+function viewMemory() {
+  var h = '<section class="card"><h2>Memory training</h2><p class="mut">Five minutes, three or four times a week. Your best scores are kept so you can see progress.</p>';
+  if (!UI.mg) h += '<div class="mgl">' + MGAMES.map(function (g) { return '<div class="mgc"><b>' + g[1] + '</b><p class="sm mut">' + g[2] + '</p><p class="sm">Best: <b>' + memBest(g[0]) + '</b></p>' + BT('Play', 'mg-start', { g: g[0] }, 'pri sm') + '</div>'; }).join('') + '</div>';
+  else h += mgHTML();
+  h += '</section><section class="card"><h3>Memory habits that work</h3><ul><li><b>Recall before review.</b> Close the book and write what you remember, then check. This beats re-reading.</li><li><b>Story chain.</b> Link terms into a short, vivid story. The odder the better.</li><li><b>Memory palace.</b> Walk through your home in your mind and place tomorrow\'s tasks or Sanskrit terms in each room.</li><li><b>Spaced repeats.</b> Review new material after 1 day, 3 days, 7 days.</li><li><b>Sleep.</b> Memory is stored during sleep, which is one more reason to protect your 8 hours.</li></ul></section>';
+  return h;
+}
+function mgNew(g) {
+  if (g === 'digits') { var L = Math.max(3, memBest('digits') ? 3 : 3); UI.mg = { g: g, L: 3, best: 0, phase: 'ready', seq: '', shown: 0 }; }
+  else if (g === 'seq') UI.mg = { g: g, seq: [], pos: 0, phase: 'ready', lit: -1, best: 0 };
+  else { var cat = pick(Object.keys(MEMTERMS)), w = shuffle(MEMTERMS[cat]).slice(0, 8); UI.mg = { g: g, cat: cat, words: w, phase: 'ready', left: 25 }; }
+}
+var MGT = null;
+function mgStop() { clearTimeout(MGT); clearInterval(MGT); MGT = null; }
+function mgDigitsStart() {
+  var m = UI.mg, s = ''; for (var i = 0; i < m.L; i++) s += Math.floor(Math.random() * 10); m.seq = s; m.shown = 0; m.phase = 'show'; mgStop(); render();
+  MGT = setInterval(function () { m.shown++; if (m.shown > m.L) { mgStop(); m.phase = 'input'; } render(); }, 900);
+}
+function mgSeqStart() {
+  var m = UI.mg; m.seq.push(Math.floor(Math.random() * 4)); m.pos = 0; m.phase = 'show'; m.lit = -1; m.si = 0; mgStop(); render();
+  MGT = setInterval(function () { if (m.si >= m.seq.length * 2) { mgStop(); m.phase = 'input'; m.lit = -1; } else { m.lit = (m.si % 2 === 0) ? m.seq[m.si / 2] : -1; m.si++; } render(); }, 450);
+}
+function mgWordsStart() { var m = UI.mg; m.phase = 'show'; m.left = 25; mgStop(); render(); MGT = setInterval(function () { m.left--; if (m.left <= 0) { mgStop(); m.phase = 'input'; } render(); }, 1000); }
+function mgWordsScore(text) {
+  var m = UI.mg, got = [], toks = String(text).split(/[\n,;]+/).map(norm).filter(Boolean);
+  m.words.forEach(function (w) { var nw = norm(w); if (toks.some(function (t) { return t === nw || (t.length > 4 && nw.indexOf(t) === 0) || (nw.length > 4 && t.indexOf(nw) === 0); })) got.push(w); });
+  m.got = got; m.phase = 'result'; memLog('words', got.length);
+}
+function mgHTML() {
+  var m = UI.mg, h = '<div class="mg">';
+  if (m.g === 'digits') {
+    if (m.phase === 'ready') h += '<h3>Digit span</h3><p>Level: ' + m.L + ' digits. Best this round: ' + m.best + '.</p>' + BT('Show digits', 'mg-go', {}, 'pri');
+    else if (m.phase === 'show') h += '<div class="bigdig">' + (m.shown >= 1 && m.shown <= m.L ? m.seq.charAt(m.shown - 1) : '&nbsp;') + '</div><p class="mut ctr">Watch carefully</p>';
+    else if (m.phase === 'input') h += '<p>Type the ' + m.L + ' digits you saw.</p><input type="text" inputmode="numeric" id="mg-in" autocomplete="off" maxlength="12" aria-label="Digits">' + BT('Check', 'mg-check', {}, 'pri');
+    else h += '<h3>' + (m.ok ? 'Correct' : 'Not quite') + '</h3><p>The digits were <b>' + m.seq + '</b>' + (m.ok ? '' : ', you typed ' + esc(m.typed)) + '.</p>' + (m.ok ? BT('Next level', 'mg-go', {}, 'pri') : '<p>Your best this round: ' + m.best + ' digits.</p>' + BT('Play again', 'mg-start', { g: 'digits' }, 'pri'));
+  } else if (m.g === 'seq') {
+    var cols = ['var(--c-move)', 'var(--c-nourish)', 'var(--c-rest)', 'var(--c-mind)'];
+    h += '<h3>Colour sequence' + (m.seq.length ? ': length ' + m.seq.length : '') + '</h3><div class="pads">' + cols.map(function (c, i) { return '<button type="button" class="pad' + (m.lit === i ? ' lit' : '') + '" style="--pc:' + c + '" data-act="mg-pad" data-i="' + i + '"' + (m.phase !== 'input' ? ' disabled' : '') + ' aria-label="Pad ' + (i + 1) + '"></button>'; }).join('') + '</div>';
+    if (m.phase === 'ready') h += BT('Start', 'mg-go', {}, 'pri'); else if (m.phase === 'show') h += '<p class="mut ctr">Watch the pattern</p>'; else if (m.phase === 'input') h += '<p class="mut ctr">Your turn: ' + m.pos + ' of ' + m.seq.length + '</p>'; else h += '<p class="ctr">' + (m.ok ? 'Great' : 'Missed it') + '. Best length: ' + m.best + '.</p>' + BT('Play again', 'mg-start', { g: 'seq' }, 'pri');
+  } else {
+    if (m.phase === 'ready') h += '<h3>Word recall: ' + m.cat + '</h3><p>You will see 8 terms for 25 seconds. Try a story that links them.</p>' + BT('Start', 'mg-go', {}, 'pri');
+    else if (m.phase === 'show') h += '<h3>' + m.left + 's</h3><div class="wordgrid">' + m.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+    else if (m.phase === 'input') h += '<p>Write every term you remember, separated by commas or new lines.</p><textarea id="mg-in" rows="5" aria-label="Recalled words"></textarea>' + BT('Check', 'mg-check', {}, 'pri');
+    else h += '<h3>' + m.got.length + ' of ' + m.words.length + '</h3><p>' + m.words.map(function (w) { return '<span class="pill ' + (m.got.indexOf(w) >= 0 ? 'okp' : 'badp') + '">' + esc(w) + '</span>'; }).join(' ') + '</p>' + BT('Play again', 'mg-start', { g: 'words' }, 'pri');
+  }
+  return h + '<p class="mut sm">' + BT('Back to games', 'mg-quit', {}, 'ghost sm') + '</p></div>';
+}
+function viewRead() {
+  var k = todayKey(), pagesToday = (S.days[k] || {}).pages || 0, h = '<section class="card"><h2>Reading</h2><p class="mut">Ten pages a day is about 12 books of 300 pages a year. Today: <b>' + pagesToday + '</b> pages.</p>';
+  h += S.books.length ? S.books.map(function (b) {
+    var pct = b.pages ? clamp(b.read / b.pages, 0, 1) : 0;
+    return '<div class="book' + (b.done ? ' fin' : '') + '"><div class="rowx"><span><b>' + esc(b.t) + '</b><br><span class="mut sm">' + esc(b.a || '') + '</span></span>' + BT('Remove', 'book-del', { id: b.id }, 'ghost xs') + '</div><div class="pbar"><i style="width:' + Math.round(pct * 100) + '%"></i></div><p class="sm mut">' + b.read + ' / ' + (b.pages || '?') + ' pages' + (b.done ? ' &middot; finished' : '') + '</p>' +
+      '<div class="row gap"><input type="number" min="1" max="200" inputmode="numeric" placeholder="pages read" id="pg-' + b.id + '" aria-label="Pages read today">' + BT('Log pages', 'book-log', { id: b.id }, 'sm') + '</div>' +
+      '<input type="text" placeholder="One takeaway from today\'s reading" data-chg="book-note" data-id="' + b.id + '" value="' + esc(b.note || '') + '"></div>';
+  }).join('') : '<p class="mut">No books yet. Add one below or pick from the suggestions.</p>';
+  h += '</section><section class="card"><h3>Add a book</h3><div class="grid2"><label class="lbl">Title<input type="text" id="bk-t"></label><label class="lbl">Total pages<input type="number" id="bk-p" min="1" inputmode="numeric"></label></div><label class="lbl">Author<input type="text" id="bk-a"></label>' + BT('Add book', 'book-add', {}, 'pri') + '</section>';
+  var have = S.books.map(function (b) { return b.t; });
+  h += '<section class="card"><h3>Suggested reading</h3>' + BOOKS.filter(function (b) { return have.indexOf(b.t) < 0; }).map(function (b) { return '<div class="rowx"><span><b>' + esc(b.t) + '</b><br><span class="mut sm">' + esc(b.a) + ' &middot; ' + b.topic + '</span></span>' + BT('Add', 'book-sug', { t: b.t }, 'sm') + '</div>'; }).join('') + '</section>';
+  return h;
+}
+function viewJournal() {
+  var k = todayKey(), J = (S.days[k] || {}).j || {}, rp = awareFor(k, 'eve'), h = '<section class="card"><h2>Evening check-in</h2><p class="mut">Two minutes. It trains recall and closes the day.</p>';
+  [['w1', 'Win 1'], ['w2', 'Win 2'], ['w3', 'Win 3'], ['g', 'One thing I am grateful for'], ['r', 'Recall: ' + rp.title + '. ' + rp.how], ['t', 'Top task for tomorrow']].forEach(function (f) { h += '<label class="lbl">' + esc(f[1]) + '<textarea rows="2" data-chg="jf" data-f="' + f[0] + '">' + esc(J[f[0]] || '') + '</textarea></label>'; });
+  h += BT('Mark evening check-in done', 'jdone', {}, 'pri') + '</section>';
+  var past = Object.keys(S.days).filter(function (x) { return x !== k && S.days[x].j && Object.keys(S.days[x].j).some(function (q) { return S.days[x].j[q]; }); }).sort().reverse().slice(0, 7);
+  if (past.length) h += '<section class="card"><h3>Past entries</h3>' + past.map(function (x) { var j = S.days[x].j; return '<details class="det"><summary>' + dateLabel(x) + '</summary><ul>' + ['w1', 'w2', 'w3'].filter(function (q) { return j[q]; }).map(function (q) { return '<li>' + esc(j[q]) + '</li>'; }).join('') + (j.g ? '<li><b>Grateful:</b> ' + esc(j.g) + '</li>' : '') + (j.r ? '<li><b>Recall:</b> ' + esc(j.r) + '</li>' : '') + (j.t ? '<li><b>Tomorrow:</b> ' + esc(j.t) + '</li>' : '') + '</ul></details>'; }).join('') + '</section>';
+  return h;
+}
+function viewMind() { var sub = UI.msub; return '<h1>Mind</h1>' + subnav([['aware', 'Awareness'], ['mem', 'Memory'], ['read', 'Reading'], ['journal', 'Journal']], sub, 'msub') + (sub === 'aware' ? viewAware() : sub === 'mem' ? viewMemory() : sub === 'read' ? viewRead() : viewJournal()); }
+/* ----- Me: progress and settings ----- */
+function weekMinutes() {
+  var k = todayKey(), cats = {}, i; for (i = 0; i < 7; i++) { var kk = addDays(k, -i); planFor(kk).blocks.forEach(function (b) { var l = statusOf(kk, b.id); if (l && (l.st === 'done' || l.st === 'part') && !b.work) cats[b.c] = (cats[b.c] || 0) + (l.st === 'done' ? b.d : (l.mins || b.d / 2)); }); }
+  return cats;
+}
+function heatHTML() {
+  var t = todayKey(), d = fromKey(t), start = addDays(t, -((d.getDay() + 6) % 7) - 49), h = '<div class="heat">', i;
+  for (i = 0; i < 56; i++) { var kk = addDays(start, i), fut = kk > t, v = fut ? -1 : (S.log[kk] ? ringsFor(kk).pct : 0), lv = v < 0 ? 'f' : v === 0 ? '0' : v < 0.34 ? '1' : v < 0.67 ? '2' : v < 0.9 ? '3' : '4'; h += '<i class="hl' + lv + '" title="' + dateLabel(kk) + (v >= 0 ? ' ' + pctTxt(v) : '') + '"></i>'; }
+  return h + '</div>';
+}
+function fld(label, type, f, val, extra) { return '<label class="lbl">' + label + '<input type="' + type + '" data-chg="set" data-f="' + f + '" data-t="' + type + '" value="' + esc(val) + '"' + (extra || '') + '></label>'; }
+function dayChips(f, on) { return '<div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { return CH(DOW[d], 'set-day', { f: f, d: d }, S.set[f].indexOf(d) >= 0); }).join('') + '</div>'; }
+function viewMe() {
+  var k = todayKey(), i, h = '<h1>Progress and settings</h1>', vals = [], moods = [], ens = [], slp = [];
+  for (i = 13; i >= 0; i--) { var D = S.days[addDays(k, -i)] || {}; moods.push(D.mood || null); ens.push(D.energy || null); slp.push(D.sleep != null ? D.sleep : null); }
+  var wk = [], tot = 0; for (i = 6; i >= 0; i--) { var kk = addDays(k, -i), pc = ringsFor(kk).pct; wk.push(pc); tot += pc; }
+  var mins = weekMinutes(), mt = Object.keys(mins).reduce(function (a, c) { return a + mins[c]; }, 0), sessWk = S.sess.filter(function (s) { return diffDays(k, s.k) < 7; });
+  h += '<section class="card"><h2>This week</h2><div class="stats"><div><b>' + pctTxt(tot / 7) + '</b><span>average plan completed</span></div><div><b>' + streak() + '</b><span>day streak (60%+ days)</span></div><div><b>' + Math.round(mt / 60 * 10) / 10 + ' h</b><span>activity logged</span></div><div><b>' + sessWk.length + '</b><span>guided sessions</span></div></div>' +
+    '<div class="bars">' + ['move', 'mind', 'nourish', 'rest', 'grow'].map(function (c) { var v = mins[c] || 0; return '<div class="brow"><span>' + CATS[c].n + '</span><div class="pbar"><i style="width:' + Math.min(100, Math.round(v / Math.max(60, mt || 60) * 100)) + '%;background:' + cv(c) + '"></i></div><em>' + Math.round(v) + ' min</em></div>'; }).join('') + '</div></section>';
+  h += '<section class="card"><h3>Last 8 weeks</h3>' + heatHTML() + '<p class="mut sm">Each square is a day (Monday first). Darker means more of the plan completed.</p></section>';
+  h += '<section class="card"><h3>Mood, energy and sleep (14 days)</h3><p class="lbl">Mood</p>' + sparkSvg(moods, 300, 50, 5, 1) + '<p class="lbl">Energy</p>' + sparkSvg(ens, 300, 50, 5, 1) + '<p class="lbl">Sleep hours</p>' + sparkSvg(slp, 300, 50, 10, 4) + '</section>';
+  /* profile & schedule */
+  var s = S.set;
+  h += '<section class="card"><h2>Profile</h2><div class="grid2">' + fld('Name', 'text', 'name', s.name) + fld('Age', 'number', 'age', s.age) + fld('Weight (kg)', 'number', 'wt', s.wt, ' step="0.1"') + fld('Height (cm)', 'number', 'ht', s.ht) + '</div></section>';
+  h += '<section class="card"><h2>Schedule</h2><div class="grid2">' + fld('Wake on work days', 'time', 'wake', s.wake) + fld('Wake on weekends', 'time', 'wakeWeekend', s.wakeWeekend) + fld('Office starts', 'time', 'officeStart', s.officeStart) + fld('Office ends', 'time', 'officeEnd', s.officeEnd) + fld('Commute (minutes each way)', 'number', 'commute', s.commute) + fld('Sleep goal (hours)', 'number', 'sleepGoal', s.sleepGoal, ' step="0.5"') + '</div>' +
+    '<p class="lbl">Office days (the rest are work from home)</p>' + dayChips('wfo') +
+    '<div class="sep"></div><div class="grid2">' + fld('Class name', 'text', 'clsName', s.clsName) + fld('Exam date', 'date', 'exam', s.exam) + fld('Class starts', 'time', 'clsStart', s.clsStart) + fld('Class ends', 'time', 'clsEnd', s.clsEnd) + '</div><p class="lbl">Class days</p>' + dayChips('cls') +
+    '<div class="sep"></div><div class="grid2">' + fld('Swim starts', 'time', 'swimStart', s.swimStart) + fld('Swim ends', 'time', 'swimEnd', s.swimEnd) + fld('Travel to pool (min)', 'number', 'swimTravel', s.swimTravel) + fld('Daily steps goal', 'number', 'steps', s.steps) + '</div><p class="lbl">Swim days</p>' + dayChips('swim') +
+    '<div class="sep"></div><p class="lbl">Who cooks dinner</p><div class="cookgrid">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { return '<label>' + DOW[d] + '<select data-chg="cook" data-d="' + d + '">' + [['me', 'Me'], ['him', 'Husband'], ['both', 'Together']].map(function (o) { return '<option value="' + o[0] + '"' + (s.cook[d] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div></section>';
+  /* voice */
+  var vs = SPEECH.voices.length ? SPEECH.voices : loadVoices(), vl = vs.filter(function (v) { return (v.lang || '').toLowerCase().slice(0, 2) === S.voice.lang.slice(0, 2); });
+  h += '<section class="card"><h2>Voice and sound</h2><label class="chk"><input type="checkbox" data-chg="vf" data-f="on"' + (S.voice.on ? ' checked' : '') + '> Spoken cues' + (canSpeak() ? '' : ' (not supported in this browser)') + '</label>' +
+    '<label class="chk"><input type="checkbox" data-chg="vf" data-f="words"' + (S.voice.words ? ' checked' : '') + '> Breath words (in, hold, out)</label><label class="chk"><input type="checkbox" data-chg="vf" data-f="hindi"' + (S.voice.hindi ? ' checked' : '') + '> Breath words in Hindi</label>' +
+    '<label class="chk"><input type="checkbox" data-chg="vf" data-f="counts"' + (S.voice.counts ? ' checked' : '') + '> Halfway and 3-2-1 cues in poses</label><label class="chk"><input type="checkbox" data-chg="vf" data-f="chime"' + (S.voice.chime ? ' checked' : '') + '> Singing-bowl chimes</label>' +
+    '<div class="grid2"><label class="lbl">Language<select data-chg="vlang"><option value="en-IN"' + (S.voice.lang === 'en-IN' ? ' selected' : '') + '>English (India)</option><option value="en-US"' + (S.voice.lang === 'en-US' ? ' selected' : '') + '>English (US)</option><option value="en-GB"' + (S.voice.lang === 'en-GB' ? ' selected' : '') + '>English (UK)</option><option value="hi-IN"' + (S.voice.lang === 'hi-IN' ? ' selected' : '') + '>Hindi</option></select></label>' +
+    '<label class="lbl">Voice<select data-chg="vname"><option value="">Automatic</option>' + vl.map(function (v) { return '<option value="' + esc(v.name) + '"' + (S.voice.name === v.name ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join('') + '</select></label></div>' +
+    '<label class="lbl">Speed <input type="range" min="60" max="130" value="' + Math.round(S.voice.rate * 100) + '" data-inp="vrate"></label><label class="lbl">Volume <input type="range" min="10" max="100" value="' + Math.round(S.voice.vol * 100) + '" data-inp="vvol"></label>' + BT('Test voice and chime', 'voice-test', {}, 'sm') + '</section>';
+  /* reminders */
+  var ns = notifyState();
+  h += '<section class="card"><h2>Reminders</h2><label class="chk"><input type="checkbox" data-chg="notify-toggle"' + (S.notify.on ? ' checked' : '') + '> Remind me before activities</label>' +
+    '<div class="grid2"><label class="lbl">Remind me<select data-chg="notify-lead">' + [0, 5, 10, 15, 30].map(function (m) { return '<option value="' + m + '"' + (S.notify.lead === m ? ' selected' : '') + '>' + (m ? m + ' min before' : 'At start time') + '</option>'; }).join('') + '</select></label><label class="lbl">For<select data-chg="notify-mode"><option value="all"' + (S.notify.mode === 'all' ? ' selected' : '') + '>All essentials</option><option value="sessions"' + (S.notify.mode === 'sessions' ? ' selected' : '') + '>Sessions, class and swim only</option></select></label></div>' +
+    '<p class="mut sm">Status: ' + (ns === 'granted' ? 'system notifications allowed' : ns === 'denied' ? 'system notifications blocked in the browser (in-app reminders still work)' : ns === 'unsupported' ? 'in-app reminders only' : 'system permission not asked yet') + '. Browsers can only fire timers while this app is open or in the background. For reliable phone alarms when the app is closed, export the routine to your phone calendar:</p>' +
+    '<div class="row gap wr">' + BT('Export next 14 days (.ics)', 'ics', {}, 'sm') + BT('Test reminder', 'notify-test', {}, 'ghost sm') + '</div></section>';
+  /* install */
+  h += '<section class="card"><h2>Install as an app</h2>' + (isStandalone() ? '<p>You are running it as an installed app.</p>' : '<div class="row gap wr"><button type="button" class="btn pri sm" id="install-btn" data-act="install"' + (DEFERRED ? '' : ' hidden') + '>Install now</button></div>') +
+    '<ul class="sm"><li><b>Android Chrome:</b> menu (three dots), then Install app or Add to Home screen.</li><li><b>iPhone Safari:</b> Share, then Add to Home Screen.</li><li><b>Desktop Chrome or Edge:</b> the install icon in the address bar, or menu, then Install.</li></ul><p class="mut sm">Everything runs offline from this one file. Installing needs a secure address (https or localhost). If your browser only offers a shortcut, that works too. Your data stays in this browser, so keep a backup.</p></section>';
+  /* backup */
+  var lb = S.last.export;
+  h += '<section class="card"><h2>Backup and restore</h2><p class="mut sm">' + (lb ? 'Last backup: ' + new Date(lb).toLocaleString() : 'No backup yet.') + ' Saved music files stay on this device and are not in the backup. Links and settings are.</p><div class="row gap wr">' + BT('Download backup (JSON)', 'export', {}, 'pri sm') + BT('Copy backup text', 'copy-json', {}, 'sm') + '<label class="btn sm" for="imp">Restore from file</label><input type="file" id="imp" accept=".json,application/json" hidden data-chg="import-file"></div>' +
+    '<details class="det"><summary>Restore by pasting</summary><textarea id="paste" rows="4" placeholder="Paste backup text here" aria-label="Backup text"></textarea>' + BT('Restore', 'import-paste', {}, 'sm') + '</details>' +
+    '<div class="sep"></div>' + (UI.confirmReset ? '<p><b>Erase everything on this device?</b></p><div class="row gap">' + BT('Yes, erase', 'reset-all', {}, 'danger sm') + BT('Cancel', 'reset-ask', { v: 0 }, 'ghost sm') + '</div>' : BT('Erase all data', 'reset-ask', { v: 1 }, 'ghost sm')) + '</section>';
+  h += '<section class="card"><h3>Theme</h3><div class="chips">' + [['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']].map(function (t) { return CH(t[1], 'theme', { v: t[0] }, S.theme === t[0]); }).join('') + '</div></section><p class="mut sm">' + esc(DISCLAIMER) + '</p>';
+  return h;
+}
+function sheetSetup() {
+  var s = S.set;
+  return '<h2>Welcome, ' + esc(s.name) + '</h2><p>Your routine is built from what you told me. I filled in a few guesses you can correct now, or any time in Me.</p><ul class="sm"><li>Office 8:00 to 4:30, in the office ' + s.wfo.map(function (d) { return DOW[d]; }).join(' and ') + ' (change any day from Today).</li><li>YIC class on ' + s.cls.map(function (d) { return DOW[d]; }).join(' and ') + ', 5 to 7 am. Exam planned for the last week of February.</li><li>Swimming 6 to 7 pm with 25 minutes of travel each way.</li></ul>' +
+    '<p class="lbl">Swim days (my guess)</p>' + dayChips('swim') + '<p class="lbl">Office days</p>' + dayChips('wfo') + '<div class="grid2">' + fld('Commute (min each way)', 'number', 'commute', s.commute) + fld('Exam date', 'date', 'exam', s.exam) + '</div>' +
+    '<p class="mut sm">Cooking: you cook Thursday, Saturday and Sunday dinners, your husband cooks the rest. Edit in Me.</p>' + BT('Looks good, start', 'setup-done', {}, 'pri');
+}
+
+/* --- 60_app --- */
+/* ===== App: router, events, init ===== */
+var TABS = [
+  ['today', 'Today', '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'],
+  ['plan', 'Plan', '<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
+  ['sessions', 'Sessions', '<circle cx="12" cy="12" r="9"/><path d="M10 8.500l5 3.500-5 3.500z"/>'],
+  ['wellness', 'Wellness', '<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>'],
+  ['mind', 'Mind', '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'],
+  ['me', 'Me', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>']
+];
+function applyTheme() { var r = document.documentElement; if (S.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme); }
+function renderTabs() { var t = $('#tabs'); if (!t) return; t.innerHTML = TABS.map(function (x) { return '<button type="button" class="tab' + (UI.tab === x[0] ? ' on' : '') + '" data-act="tab" data-tab="' + x[0] + '"' + (UI.tab === x[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + x[2] + '</svg><span>' + x[1] + '</span></button>'; }).join(''); }
+function backupBanner() {
+  var n = Object.keys(S.log).length;
+  if (n >= 5 && (!S.last.export || nowTs() - S.last.export > 14 * 864e5)) return '<div class="note"><b>Back up your progress.</b> Your data lives only in this browser. ' + BT('Download backup', 'export', {}, 'sm') + '</div>';
+  return '';
+}
+function render() {
+  var v = $('#view'); if (!v) return;
+  var tab = UI.tab, h;
+  if (tab === 'today') h = backupBanner() + viewToday(); else if (tab === 'plan') h = viewPlan(); else if (tab === 'sessions') h = viewSessions(); else if (tab === 'wellness') h = viewWellness(); else if (tab === 'mind') h = viewMind(); else h = viewMe();
+  v.innerHTML = h; renderTabs(); renderSheet();
+}
+function renderSheet() {
+  var host = $('#sheet'); if (!host) return;
+  var t = UI.sheet;
+  if (!t) { host.className = ''; host.innerHTML = ''; document.body.classList.toggle('lock', !!P); return; }
+  var body = t.t === 'blk' ? sheetBlk(t.k, t.id) : t.t === 'sess' ? sheetSess(t.id) : t.t === 'cues' ? sheetCues(t.id) : t.t === 'custom' ? sheetCustom() : sheetSetup();
+  host.className = 'on';
+  host.innerHTML = '<div class="sh-bg" data-act="sheet-close"></div><div class="sh" role="dialog" aria-modal="true"><button type="button" class="sh-x" data-act="sheet-close" aria-label="Close">&times;</button>' + body + '</div>';
+  document.body.classList.add('lock');
+}
+function openSheet(o) { UI.sheet = o; renderSheet(); var s = $('.sh'); if (s) s.scrollTop = 0; }
+function closeSheet() { if (UI.sheet && UI.sheet.t === 'setup') { S.setupDone = true; saveNow(); } UI.sheet = null; UI.edit = null; renderSheet(); render(); }
+function go(tab) { UI.tab = tab; S.tab = tab; save(); window.scrollTo && !window.__NOSCROLL__ && window.scrollTo(0, 0); render(); }
+function resched() { saveNow(); scheduleNotes(); }
+var ACT = {
+  tab: function (el) { UI.sheet = null; go(el.dataset.tab); },
+  go: function (el) { UI.sheet = null; if (el.dataset.tab === 'mind') UI.msub = el.dataset.sub || 'aware'; go(el.dataset.tab); },
+  theme: function (el) { if (el.dataset.v) S.theme = el.dataset.v; else S.theme = S.theme === 'dark' ? 'light' : (S.theme === 'light' ? 'auto' : 'dark'); applyTheme(); saveNow(); render(); },
+  ctx: function (el) { var k = el.dataset.k, f = el.dataset.f, c = ctxFor(k), D = dayRec(k); if (f === 'wfo') D.wfo = !c.wfo; else if (f === 'cls') D.cls = !c.cls; else if (f === 'low') D.low = !c.low; else if (f === 'swim') D.swim = el.dataset.v ? true : !c.swim; resched(); render(); },
+  blk: function (el) { openSheet({ t: 'blk', k: el.dataset.k, id: el.dataset.id }); },
+  sheet: function (el) { var t = el.dataset.t; if (t === 'sess') openSheet({ t: 'sess', id: el.dataset.id }); else if (t === 'custom') { UI.cdays = [1, 2, 3, 4, 5]; openSheet({ t: 'custom' }); } },
+  'sheet-close': function () { closeSheet(); },
+  done: function (el) { setStatus(el.dataset.k, el.dataset.id, 'done', 0); resched(); refreshAfterLog(); },
+  skip: function (el) { setStatus(el.dataset.k, el.dataset.id, 'skip', 0); resched(); refreshAfterLog(); },
+  part: function (el) { var b = planFor(el.dataset.k).blocks.filter(function (x) { return x.id === el.dataset.id; })[0]; setStatus(el.dataset.k, el.dataset.id, 'part', b ? Math.round(b.d / 2) : 5); resched(); refreshAfterLog(); },
+  undo: function (el) { setStatus(el.dataset.k, el.dataset.id, null); resched(); refreshAfterLog(); },
+  play: function (el) { var o = { blockId: el.dataset.id, k: el.dataset.k, music: !el.dataset.nomusic }; UI.sheet = null; renderSheet(); playerStart(el.dataset.sess, o); },
+  water: function (el) { var D = dayRec(); D.water = clamp((D.water || 0) + (+el.dataset.d), 0, 20); save(); render(); },
+  mood: function (el) { var D = dayRec(), f = el.dataset.f, v = +el.dataset.v; D[f] = D[f] === v ? null : v; save(); render(); },
+  pdate: function (el) { UI.date = addDays(UI.date || todayKey(), +el.dataset.d); render(); },
+  'pdate-set': function (el) { UI.date = el.dataset.k; render(); },
+  restore: function (el) { delete S.over[el.dataset.id]; resched(); render(); },
+  'reset-over': function () { S.over = {}; resched(); render(); },
+  hide: function (el) { var o = S.over[el.dataset.id] || (S.over[el.dataset.id] = {}); o.off = true; resched(); UI.sheet = null; renderSheet(); render(); },
+  'reset-blk': function (el) { delete S.over[el.dataset.id]; resched(); UI.sheet = null; renderSheet(); render(); },
+  shift: function (el) { var id = el.dataset.id, k = UI.sheet && UI.sheet.k || todayKey(), b = planFor(k).blocks.filter(function (x) { return x.id === id; })[0]; if (!b) return; var cb = S.custom.filter(function (x) { return x.id === id; })[0]; if (cb) cb.s = clamp(cb.s + (+el.dataset.d), 0, 1435); else { var o = S.over[id] || (S.over[id] = {}); o.s = clamp(b.s + (+el.dataset.d), 0, 1435); } resched(); renderSheet(); render(); },
+  dur: function (el) { var id = el.dataset.id, k = UI.sheet && UI.sheet.k || todayKey(), b = planFor(k).blocks.filter(function (x) { return x.id === id; })[0]; if (!b) return; var cb = S.custom.filter(function (x) { return x.id === id; })[0], nd = clamp(b.d + (+el.dataset.d), 5, 600); if (cb) cb.d = nd; else (S.over[id] || (S.over[id] = {})).d = nd; resched(); renderSheet(); render(); },
+  cdays: function (el) { var d = +el.dataset.d, a = UI.cdays || (UI.cdays = []), i = a.indexOf(d); if (i >= 0) a.splice(i, 1); else a.push(d); var t = ($('#cb-t') || {}).value; renderSheet(); if (t) $('#cb-t').value = t; },
+  'cust-add': function () {
+    var t = ($('#cb-t').value || '').trim(); if (!t) { toast('Give the block a title first.'); return; }
+    var days = (UI.cdays && UI.cdays.length) ? UI.cdays.slice() : [1, 2, 3, 4, 5];
+    S.custom.push({ id: uid(), t: t, s: toMin($('#cb-s').value || '19:00'), d: clamp(+$('#cb-d').value || 20, 5, 600), c: $('#cb-c').value, days: days, opt: $('#cb-o').checked, sess: $('#cb-x').value || null, note: '' });
+    resched(); UI.sheet = null; renderSheet(); render(); toast('Block added.');
+  },
+  'cust-del': function (el) { S.custom = S.custom.filter(function (x) { return x.id !== el.dataset.id; }); resched(); UI.sheet = null; renderSheet(); render(); },
+  sessf: function (el) { UI.sessF = el.dataset.v; render(); },
+  wsub: function (el) { UI.wsub = el.dataset.v; render(); },
+  msub: function (el) { mgStop(); UI.mg = null; UI.msub = el.dataset.v; render(); },
+  calm: function (el) { UI.calM += +el.dataset.d; render(); },
+  'p-start': function () { var k = todayKey(), last = S.period.logs.slice().sort(function (a, b) { return a.s < b.s ? 1 : -1; })[0]; if (last && !last.e && diffDays(k, last.s) < 7 && diffDays(k, last.s) >= 0) { toast('A period is already logged as ongoing.'); return; } S.period.logs.push({ s: k, e: null }); resched(); render(); toast('Logged. Your plan will adapt to your cycle.'); },
+  'p-end': function () { var k = todayKey(), open = S.period.logs.filter(function (l) { return !l.e && l.s <= k; }).sort(function (a, b) { return a.s < b.s ? 1 : -1; })[0]; if (!open) { toast('No ongoing period to end.'); return; } open.e = k; resched(); render(); },
+  'p-add': function () { var v = ($('#p-date') || {}).value; if (!v) { toast('Pick a date first.'); return; } if (v > todayKey()) { toast('That date is in the future.'); return; } if (S.period.logs.some(function (l) { return l.s === v; })) { toast('That start date is already logged.'); return; } S.period.logs.push({ s: v, e: null }); resched(); render(); },
+  'p-del': function (el) { S.period.logs = S.period.logs.filter(function (l) { return l.s !== el.dataset.s; }); resched(); render(); },
+  sym: function (el) { var k = todayKey(), a = S.period.sym[k] || (S.period.sym[k] = []), i = a.indexOf(el.dataset.v); if (i >= 0) a.splice(i, 1); else a.push(el.dataset.v); save(); render(); },
+  'bm-add': function () {
+    var w = +$('#bm-w').value, c = +$('#bm-c').value, hp = +$('#bm-h').value; if (!(w > 20 && w < 250)) { toast('Enter a valid weight.'); return; }
+    var k = todayKey(), e = { k: k, wt: w }; if (c > 30 && c < 250) e.waist = c; if (hp > 30 && hp < 250) e.hip = hp;
+    S.body = S.body.filter(function (x) { return x.k !== k; }); S.body.push(e); S.body.sort(function (a, b) { return a.k < b.k ? -1 : 1; }); S.set.wt = w; resched(); render(); toast('Saved.');
+  },
+  'bm-del': function (el) { S.body = S.body.filter(function (x) { return x.k !== el.dataset.k; }); saveNow(); render(); },
+  aw: function (el) { var k = todayKey(), a = S.aw[k] || (S.aw[k] = {}); if (a[el.dataset.id]) delete a[el.dataset.id]; else a[el.dataset.id] = 1; save(); render(); },
+  jdone: function () { setStatus(todayKey(), 'checkin', 'done', 0); resched(); toast('Evening check-in done.'); render(); },
+  'mg-start': function (el) { mgStop(); mgNew(el.dataset.g); render(); },
+  'mg-quit': function () { mgStop(); UI.mg = null; render(); },
+  'mg-go': function () { var m = UI.mg; if (m.g === 'digits') { if (m.phase === 'result' && m.ok) m.L++; mgDigitsStart(); } else if (m.g === 'seq') mgSeqStart(); else mgWordsStart(); },
+  'mg-check': function () {
+    var m = UI.mg, v = ($('#mg-in') || {}).value || '';
+    if (m.g === 'digits') { m.typed = v.replace(/\s+/g, ''); m.ok = m.typed === m.seq; if (m.ok) m.best = Math.max(m.best, m.L); m.phase = 'result'; if (!m.ok && m.best) memLog('digits', m.best); render(); }
+    else if (m.g === 'words') { mgWordsScore(v); render(); }
+  },
+  'mg-pad': function (el) {
+    var m = UI.mg; if (m.phase !== 'input') return; var i = +el.dataset.i;
+    if (m.seq[m.pos] === i) { m.pos++; if (m.pos >= m.seq.length) { m.best = Math.max(m.best, m.seq.length); mgSeqStart(); return; } m.lit = i; render(); m.lit = -1; }
+    else { m.ok = false; m.phase = 'result'; memLog('seq', Math.max(0, m.seq.length - 1)); m.best = Math.max(m.best, m.seq.length - 1); render(); }
+  },
+  'book-add': function () { var t = ($('#bk-t').value || '').trim(); if (!t) { toast('Enter a title.'); return; } S.books.push({ id: uid(), t: t, a: ($('#bk-a').value || '').trim(), pages: +$('#bk-p').value || 0, read: 0, done: false, note: '' }); saveNow(); render(); },
+  'book-sug': function (el) { var b = BOOKS.filter(function (x) { return x.t === el.dataset.t; })[0]; if (b) S.books.push({ id: uid(), t: b.t, a: b.a, pages: 0, read: 0, done: false, note: '' }); saveNow(); render(); },
+  'book-log': function (el) { var b = S.books.filter(function (x) { return x.id === el.dataset.id; })[0], n = Math.round(+($('#pg-' + el.dataset.id) || {}).value); if (!b || !(n > 0)) { toast('Enter the pages you read.'); return; } b.read += n; if (b.pages && b.read >= b.pages) { b.read = b.pages; b.done = true; } var D = dayRec(); D.pages = (D.pages || 0) + n; if (D.pages >= 5) setStatus(todayKey(), 'read', 'done', 0); resched(); render(); toast(n + ' pages logged.'); },
+  'book-del': function (el) { S.books = S.books.filter(function (x) { return x.id !== el.dataset.id; }); saveNow(); render(); },
+  'setup-done': function () { S.setupDone = true; UI.sheet = null; resched(); renderSheet(); render(); },
+  'set-day': function (el) { var a = S.set[el.dataset.f], d = +el.dataset.d, i = a.indexOf(d); if (i >= 0) a.splice(i, 1); else a.push(d); resched(); if (UI.sheet && UI.sheet.t === 'setup') renderSheet(); render(); },
+  'voice-test': function () { speak('Hello ' + S.set.name + '. Breathe in, and breathe out.', {}); chime('soft'); },
+  'notify-test': function () { fireNote('Reminder test', 'This is how your reminders will look.', 'test'); },
+  ics: function () { var ok = download('lipi-routine-14-days.ics', buildICS(14, S.notify.lead || 5), 'text/calendar'); toast(ok ? 'Calendar file downloaded. Open it on your phone to add the events.' : 'Could not create the file.'); },
+  install: function () { installApp(); },
+  export: function () { var ok = download('lipi-rhythm-backup-' + todayKey() + '.json', exportJSON()); if (ok) { S.last.export = nowTs(); saveNow(); } toast(ok ? 'Backup downloaded.' : 'Could not download. Use Copy backup text instead.'); render(); },
+  'copy-json': function () { var t = exportJSON(); try { navigator.clipboard.writeText(t).then(function () { S.last.export = nowTs(); saveNow(); toast('Backup text copied. Paste it somewhere safe.'); }, function () { toast('Copy was blocked. Use Download instead.'); }); } catch (e) { toast('Copy is not available. Use Download instead.'); } },
+  'import-paste': function () { var r = importJSON(($('#paste') || {}).value || ''); toast(r.msg); if (r.ok) afterImport(); },
+  'reset-ask': function (el) { UI.confirmReset = el.dataset.v === '1'; render(); },
+  'reset-all': function () { Object.keys(S.music).forEach(function (id) { musicDel(id); }); S = defaults(); UI.confirmReset = false; applyTheme(); saveNow(); UI.sheet = { t: 'setup' }; render(); },
+  'music-link': function (el) {
+    var id = el.dataset.id, u = ($('#mlink').value || '').trim();
+    if (!/^https?:\/\/[^\s]+$/i.test(u)) { toast('Paste a full link starting with https://'); return; }
+    var host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {}
+    S.music[id] = { type: 'link', url: u, name: host || 'Link', vol: (S.music[id] && S.music[id].vol) || 0.6, loop: true }; saveNow(); renderSheet(); toast('Link saved.');
+  },
+  'music-del': function (el) { musicDel(el.dataset.id); delete S.music[el.dataset.id]; bgmStop(); saveNow(); renderSheet(); render(); },
+  'music-prev': function (el) {
+    var id = el.dataset.id; if (BGM.id === id && BGM.el && !BGM.el.paused) { bgmStop(); toast('Stopped.'); return; }
+    bgmStart(id).then(function (r) { if (r.ok) toast('Playing preview. Tap Preview again to stop.'); else toast(r.why === 'external' ? 'This is a streaming link. Use Open link to play it in a new tab.' : 'Could not play this audio.'); });
+  },
+  'cues-edit': function (el) { UI.edit = { id: el.dataset.id, steps: JSON.parse(JSON.stringify(stepsOf(el.dataset.id))) }; openSheet({ t: 'cues', id: el.dataset.id }); },
+  'cues-reset': function (el) { delete S.cues[el.dataset.id]; saveNow(); renderSheet(); render(); toast('Original cues restored.'); },
+  'cue-up': function (el) { syncEdit(); var i = +el.dataset.i, a = UI.edit.steps; if (i > 0) { var t = a[i]; a[i] = a[i - 1]; a[i - 1] = t; } renderSheet(); },
+  'cue-dn': function (el) { syncEdit(); var i = +el.dataset.i, a = UI.edit.steps; if (i < a.length - 1) { var t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; } renderSheet(); },
+  'cue-del': function (el) { syncEdit(); if (UI.edit.steps.length > 1) UI.edit.steps.splice(+el.dataset.i, 1); renderSheet(); },
+  'cue-add': function () { syncEdit(); UI.edit.steps.push({ n: 'New step', sec: 60, say: 'Describe what to do here.' }); renderSheet(); var s = $('.sh'); if (s) s.scrollTop = s.scrollHeight; },
+  'cue-save': function (el) { syncEdit(); var st = UI.edit.steps.map(function (s) { s.n = (s.n || '').trim() || 'Step'; return s; }); S.cues[el.dataset.id] = st; saveNow(); UI.edit = null; UI.sheet = { t: 'sess', id: el.dataset.id }; renderSheet(); render(); toast('Cues saved.'); },
+  'p-stop': function () { if (!P || P.done) return; P.confirm = true; playerPause(true); },
+  'p-resume': function () { P.confirm = false; playerPause(false); },
+  'p-save': function () { playerFinish(false); },
+  'p-discard': function () { playerClose(); },
+  'p-prev': function () { playerPrev(); }, 'p-next': function () { playerNext(); },
+  'p-pause': function () { playerPause(!P.paused); },
+  'p-voice': function () { S.voice.on = !S.voice.on; if (!S.voice.on) stopSpeech(); saveNow(); renderPlayer(); },
+  'p-repeat': function () { speak(P.steps[P.i].say, {}); },
+  'p-music': function () { P.music = !P.music; if (P.music) bgmStart(P.id); else bgmStop(); renderPlayer(); },
+  'p-feel': function (el) { P.feel = +el.dataset.v; var l = S.sess[S.sess.length - 1]; if (l) l.feel = P.feel; saveNow(); renderPlayer(); },
+  'p-close': function () { playerClose(); }
+};
+function refreshAfterLog() { if (UI.sheet && UI.sheet.t === 'blk') { UI.sheet = null; renderSheet(); } render(); }
+function afterImport() { applyTheme(); UI.sheet = null; scheduleNotes(); render(); }
+var CHG = {
+  dayf: function (el) { var D = dayRec(), v = el.value === '' ? null : +el.value; if (v != null && !(v >= 0)) return; D[el.dataset.f] = v; save(); },
+  set: function (el) { var f = el.dataset.f, t = el.dataset.t, v = el.value; if (t === 'number') { v = +v; if (!isFinite(v) || v < 0) return; } else if (t === 'time') { if (!/^\d\d:\d\d$/.test(v)) return; } else if (t === 'date') { if (!/^\d{4}-\d\d-\d\d$/.test(v)) return; } S.set[f] = v; resched(); if (UI.sheet && UI.sheet.t === 'setup') renderSheet(); else render(); },
+  cook: function (el) { S.set.cook[el.dataset.d] = el.value; resched(); render(); },
+  vf: function (el) { S.voice[el.dataset.f] = el.checked; if (el.dataset.f === 'on' && !el.checked) stopSpeech(); saveNow(); },
+  vlang: function (el) { S.voice.lang = el.value; S.voice.name = ''; saveNow(); render(); },
+  vname: function (el) { S.voice.name = el.value; saveNow(); },
+  'notify-toggle': function (el) { if (el.checked) { askNotify().then(function () { render(); }); } else { S.notify.on = false; resched(); render(); } },
+  'notify-lead': function (el) { S.notify.lead = +el.value; resched(); },
+  'notify-mode': function (el) { S.notify.mode = el.value; resched(); },
+  'import-file': function (el) { var f = el.files && el.files[0]; if (!f) return; var fr = new FileReader(); fr.onload = function () { var r = importJSON(String(fr.result)); toast(r.msg); if (r.ok) afterImport(); }; fr.onerror = function () { toast('Could not read that file.'); }; fr.readAsText(f); },
+  'music-file': function (el) { var f = el.files && el.files[0]; if (!f) return; var id = el.dataset.id; musicPut(id, f).then(function (ok) { S.music[id] = { type: 'file', name: f.name, vol: (S.music[id] && S.music[id].vol) || 0.6, loop: true, size: f.size }; saveNow(); toast(ok ? 'Audio saved on this device.' : 'Saved for this visit only: browser storage is unavailable.'); renderSheet(); render(); }); },
+  'music-loop': function (el) { var m = S.music[el.dataset.id]; if (m) { m.loop = el.checked; saveNow(); if (BGM.el && BGM.id === el.dataset.id) BGM.el.loop = el.checked; } },
+  'blk-note': function (el) { var l = statusOf(el.dataset.k, el.dataset.id); if (l) { l.note = el.value; save(); } else { toast('Mark the item first, then add a note.'); el.value = ''; } },
+  jf: function (el) { var D = dayRec(); (D.j || (D.j = {}))[el.dataset.f] = el.value; save(); },
+  'book-note': function (el) { var b = S.books.filter(function (x) { return x.id === el.dataset.id; })[0]; if (b) { b.note = el.value; save(); } }
+};
+var INP = {
+  vrate: function (el) { S.voice.rate = (+el.value) / 100; save(); },
+  vvol: function (el) { S.voice.vol = (+el.value) / 100; save(); },
+  'music-vol': function (el) { var m = S.music[el.dataset.id]; if (m) { m.vol = (+el.value) / 100; save(); bgmSetVol(m.vol); } }
+};
+function tick() {
+  if (!S) return;
+  var active = document.activeElement, typing = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+  if (UI.tab === 'today' && !UI.sheet && !P && !typing) render();
+  var d = todayKey(); if (tick.d !== d) { tick.d = d; scheduleNotes(); }
+}
+function boot() {
+  if (window.__RHYTHM_BOOTED__) return; window.__RHYTHM_BOOTED__ = true;
+  loadState(); applyTheme(); UI.tab = S.tab || 'today'; tick.d = todayKey(); setupPWA();
+  try { if (canSpeak()) { loadVoices(); window.speechSynthesis.onvoiceschanged = function () { loadVoices(); }; } } catch (e) {}
+  if (!S.setupDone) UI.sheet = { t: 'setup' };
+  render(); saveNow(); scheduleNotes();
+  document.addEventListener('click', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null; if (!el) return; var fn = ACT[el.dataset.act]; if (fn) fn(el, e); });
+  document.addEventListener('change', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-chg]') : null; if (!el) return; var fn = CHG[el.dataset.chg]; if (fn) fn(el, e); });
+  document.addEventListener('input', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-inp]') : null; if (!el) return; var fn = INP[el.dataset.inp]; if (fn) fn(el, e); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.sheet && !P) closeSheet(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { PLAST = Date.now(); tick(); } });
+  window.addEventListener('pagehide', saveNow);
+  window.addEventListener('storage', function (e) { if (e.key === KEY && e.newValue) { var act = document.activeElement; if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName)) return; try { S = merge(defaults(), JSON.parse(e.newValue)); applyTheme(); if (!P) render(); } catch (err) {} } });
+  setInterval(tick, 30000);
+  window.__APP__ = { S: function () { return S; }, UI: UI, ACT: ACT, CHG: CHG, askNotify: askNotify, render: render, tick: tick, planFor: planFor, ringsFor: ringsFor, ctxFor: ctxFor, cycleInfo: cycleInfo, cycleStats: cycleStats, playerAdvance: playerAdvance, P: function () { return P; }, buildICS: buildICS, scheduleNotes: scheduleNotes, NT: function () { return NT; }, NOTELOG: NOTELOG, exportJSON: exportJSON, importJSON: importJSON, sleepPlan: sleepPlan, targets: targets, SESSBY: SESSBY, SESSIONS: SESSIONS, stepsOf: stepsOf, streak: streak, mgNew: mgNew, mgWordsScore: mgWordsScore, BGM: BGM, MUSICMEM: MUSICMEM, saveNow: saveNow, dayCompletion: dayCompletion, sessions: function () { return SESSBY; } };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+})();
+</script></body></html>
